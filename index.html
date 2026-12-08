@@ -716,7 +716,55 @@ async function spinWheel() {
   requestAnimationFrame(animate);
 }
 
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
 function copyClaimCode() {
   const codeText = document.getElementById("claimCmd").innerText;
   navigator.clipboard.writeText(codeText).then(() => {
-    const btn = document.getElementById("copyB
+    const btn = document.getElementById("copyBtn");
+    btn.innerText = "Copied!";
+    setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+  });
+}
+
+const snowCanvas = document.getElementById("snow");
+const sctx = snowCanvas.getContext("2d");
+let flakes = [];
+
+function initSnow() {
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
+  flakes = Array.from({ length: 65 }, () => ({
+    x: Math.random() * snowCanvas.width,
+    y: Math.random() * snowCanvas.height,
+    r: 1.5 + Math.random() * 3,
+    vy: 0.6 + Math.random() * 1.4,
+    vx: (Math.random() - 0.5) * 0.6
+  }));
+}
+initSnow();
+window.addEventListener("resize", initSnow);
+
+function animateSnow() {
+  sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+  sctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+  sctx.beginPath();
+  flakes.forEach(f => {
+    f.x += f.vx;
+    f.y += f.vy;
+    if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+    if (f.x > snowCanvas.width) f.x = 0;
+    if (f.x < 0) f.x = snowCanvas.width;
+    sctx.moveTo(f.x, f.y);
+    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+  });
+  sctx.fill();
+  requestAnimationFrame(animateSnow);
+}
+animateSnow();
+</script>
+</body>
+</html>
