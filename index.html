@@ -105,15 +105,15 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 1180px;
+    max-width: 1220px;
     padding: 0 16px;
     display: grid;
-    grid-template-columns: 1.3fr 430px;
+    grid-template-columns: 1.25fr 460px;
     gap: 24px;
     align-items: start;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .main-grid {
       grid-template-columns: 1fr;
       max-width: 580px;
@@ -129,7 +129,7 @@
     gap: 20px;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 980px) {
     .wheel-col {
       position: static;
     }
@@ -415,9 +415,9 @@
   .wheel-stage {
     position: relative;
     width: 100%;
-    max-width: 310px;
+    max-width: 350px;
     aspect-ratio: 1 / 1;
-    margin: 12px auto 18px;
+    margin: 14px auto 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -425,14 +425,14 @@
 
   .pointer {
     position: absolute;
-    top: -14px;
+    top: -15px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 16px solid transparent;
-    border-right: 16px solid transparent;
-    border-top: 30px solid var(--xmas-gold);
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 32px solid var(--xmas-gold);
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9));
     z-index: 10;
   }
@@ -441,7 +441,7 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    box-shadow: 0 0 30px rgba(255, 215, 0, 0.25), inset 0 0 15px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 0 34px rgba(255, 215, 0, 0.28), inset 0 0 16px rgba(0, 0, 0, 0.8);
   }
 
   /* Rules Agreement Checkbox Box */
@@ -547,6 +547,13 @@
     margin-bottom: 6px;
   }
 
+  .prize-note {
+    font-size: 12px;
+    color: #fde68a;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
   .claim-hint {
     font-size: 12px;
     color: #cbd5e1;
@@ -586,6 +593,7 @@
     white-space: nowrap;
   }
 
+  /* Expanded 9-Prize Legend */
   .prizes-legend {
     margin-top: 20px;
     padding-top: 16px;
@@ -596,15 +604,40 @@
     text-align: left;
   }
 
+  @media (max-width: 440px) {
+    .prizes-legend {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .legend-item {
     font-size: 12px;
     color: #f1f5f9;
     background: rgba(255, 255, 255, 0.05);
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 6px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .legend-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .legend-odds {
+    font-size: 10.5px;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .legend-item.full-span {
+    grid-column: 1 / -1;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(255, 215, 0, 0.08);
   }
 
   .dot {
@@ -733,7 +766,7 @@
       </p>
     </div>
 
-<!-- Custom Special Gamemode -->
+                <!-- Custom Special Gamemode -->
     <div class="info-section">
       <h2 class="section-title">👁️ Custom Special Gamemode</h2>
       <p class="info-text">
@@ -916,13 +949,13 @@
 
   </div>
 
-  <!-- RIGHT SIDE: Spin Wheel & VIP Contact Card -->
+  <!-- RIGHT SIDE: Expanded 9-Slice Spin Wheel & VIP Contact Card -->
   <div class="wheel-col">
 
     <div class="wheel-header">
       <div class="badge">🎅 Holiday Reward Event 🎅</div>
       <h1>Christmas Spin Wheel</h1>
-      <p class="sub">Spin once every 24 hours for Ammo Packs, Flares &amp; Evo Ranks!</p>
+      <p class="sub">Spin once every 24 hours for AP, Special Modes, Prefixes &amp; VIP!</p>
     </div>
 
     <div class="card wheel-card">
@@ -933,7 +966,7 @@
 
       <div class="wheel-stage">
         <div class="pointer"></div>
-        <canvas id="wheel" width="400" height="400"></canvas>
+        <canvas id="wheel" width="480" height="480"></canvas>
       </div>
 
       <!-- Mandatory Rules Agreement Checkbox (Locks once checked & saves) -->
@@ -949,7 +982,8 @@
 
       <div id="result">
         <div class="prize-won" id="prizeText"></div>
-        <div class="claim-hint">Paste this command into CS 1.6 chat to claim:</div>
+        <div class="prize-note" id="prizeNote"></div>
+        <div class="claim-hint">Paste this command into CS 1.6 chat or console to claim:</div>
         <div class="code-row">
           <div class="code-box" id="claimCmd"></div>
           <button class="copy-btn" id="copyBtn" onclick="copyClaimCode()">Copy</button>
@@ -957,12 +991,42 @@
       </div>
 
       <div class="prizes-legend">
-        <div class="legend-item"><span class="dot" style="background:#dc2626;"></span>+25 Ammo Packs</div>
-        <div class="legend-item"><span class="dot" style="background:#15803d;"></span>+50 Ammo Packs</div>
-        <div class="legend-item"><span class="dot" style="background:#b91c1c;"></span>Free Custom Flare</div>
-        <div class="legend-item"><span class="dot" style="background:#047857;"></span>+100 Ammo Packs</div>
-        <div class="legend-item"><span class="dot" style="background:#991b1b;"></span>+1 Free /evo Rank</div>
-        <div class="legend-item"><span class="dot" style="background:#eab308;"></span>JACKPOT: +250 AP</div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#dc2626;"></span>+10 Ammo Packs</span>
+          <span class="legend-odds">Common</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#15803d;"></span>+50 Ammo Packs</span>
+          <span class="legend-odds">Uncommon</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#b91c1c;"></span>+100 Ammo Packs</span>
+          <span class="legend-odds">Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#0284c7;"></span>Start Lurker Mode</span>
+          <span class="legend-odds">Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#7c3aed;"></span>Nemesis / Survivor</span>
+          <span class="legend-odds">Epic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#047857;"></span>+1 Random /evo Rank</span>
+          <span class="legend-odds">Epic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#d97706;"></span>+250 Ammo Packs</span>
+          <span class="legend-odds">Very Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#db2777;"></span>Custom 7-Day Prefix</span>
+          <span class="legend-odds">Ultra Rare</span>
+        </div>
+        <div class="legend-item full-span">
+          <span class="legend-left"><span class="dot" style="background:#eab308;"></span><strong>JACKPOT: Free VIP for 1 Week</strong></span>
+          <span class="legend-odds" style="color:#ffd700;">0.2% Mythic</span>
+        </div>
       </div>
     </div>
 
@@ -982,24 +1046,29 @@
 
 <script>
 window.addEventListener("DOMContentLoaded", function () {
-  const CLICK_SOUND_URL = "";
-  const TICK_SOUND_URL  = "";
-  const WIN_SOUND_URL   = "";
+  var CLICK_SOUND_URL = "";
+  var TICK_SOUND_URL  = "";
+  var WIN_SOUND_URL   = "";
 
-  const SECRET_SALT = "ZMBIO_75AP_SECRET_991";
+// MUST MATCH SECRET_SALT IN YOUR AMXX PLUGIN!
+  var SECRET_SALT = "ZMBIO_75AP_SECRET_991";
 
-  const PRIZES = [
-    { id: 1, label: "+25 AP",        color: "#dc2626", weight: 35 },
-    { id: 2, label: "+50 AP",        color: "#15803d", weight: 25 },
-    { id: 3, label: "Free Flare",    color: "#b91c1c", weight: 18 },
-    { id: 4, label: "+100 AP",       color: "#047857", weight: 12 },
-    { id: 5, label: "+1 Evo Rank",   color: "#991b1b", weight: 7  },
-    { id: 6, label: "JACKPOT 250AP", color: "#ca8a04", weight: 3  }
+  // 9 Expanded Prizes
+  var PRIZES = [
+    { id: 1, label: "+10 AP",        color: "#dc2626", weight: 70,  note: "Adds +10 Ammo Packs directly to your account." },
+    { id: 2, label: "+50 AP",        color: "#15803d", weight: 30,  note: "Adds +50 Ammo Packs directly to your account." },
+    { id: 3, label: "+100 AP",       color: "#b91c1c", weight: 10,  note: "Adds +100 Ammo Packs directly to your account." },
+    { id: 4, label: "Lurker Mode",   color: "#0284c7", weight: 10,  note: "Opens the Next-Round Lurker Menu (Select Player, Yourself, or Nobody)." },
+    { id: 5, label: "Nem/Surv Mode", color: "#7c3aed", weight: 5,   note: "Opens the Nemesis / Survivor Menu to pick the mode and target player." },
+    { id: 6, label: "Random /evo",   color: "#047857", weight: 4,   note: "Randomly upgrades one of your Human or Zombie /evo traits by +1 Rank!" },
+    { id: 7, label: "+250 AP",       color: "#d97706", weight: 2,   note: "Adds +250 Ammo Packs directly to your account." },
+    { id: 8, label: "Custom Prefix", color: "#db2777", weight: 0.5, note: "Opens the Custom Prefix Designer Menu to create your own 7-day chat tag!" },
+    { id: 9, label: "7-Day VIP",     color: "#ca8a04", weight: 0.2, note: "JACKPOT! Unlocks Free VIP privileges for 1 full week!" }
   ];
 
   // Permanent Rules Agreement Checkbox Logic
-  const rulesCheckbox = document.getElementById("rulesAgree");
-  const agreementBox = document.getElementById("agreementBox");
+  var rulesCheckbox = document.getElementById("rulesAgree");
+  var agreementBox = document.getElementById("agreementBox");
 
   function lockAgreement() {
     rulesCheckbox.checked = true;
@@ -1017,19 +1086,21 @@ window.addEventListener("DOMContentLoaded", function () {
       lockAgreement();
     }
   });
-  const canvas = document.getElementById("wheel");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const cx = 200, cy = 200, radius = 186;
-  const arc = (2 * Math.PI) / PRIZES.length;
-  let currentAngle = 0;
-  let isSpinning = false;
-  let lightBlink = false;
 
-  const savedSteam = localStorage.getItem("zm_saved_steamid");
+  var canvas = document.getElementById("wheel");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var cx = 240, cy = 240, radius = 224;
+  var numSlices = PRIZES.length;
+  var arc = (2 * Math.PI) / numSlices;
+  var currentAngle = 0;
+  var isSpinning = false;
+  var lightBlink = false;
+
+  var savedSteam = localStorage.getItem("zm_saved_steamid");
   if (savedSteam) document.getElementById("steamid").value = savedSteam;
 
-  let audioCtx = null;
+  var audioCtx = null;
   function ensureAudioCtx() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
@@ -1038,8 +1109,8 @@ window.addEventListener("DOMContentLoaded", function () {
   function playCustomOrSynth(url, fallbackFn) {
     if (url) {
       try {
-        const snd = new Audio(url);
-        snd.play().catch(() => fallbackFn());
+        var snd = new Audio(url);
+        snd.play().catch(function () { fallbackFn(); });
         return;
       } catch (e) {}
     }
@@ -1047,11 +1118,11 @@ window.addEventListener("DOMContentLoaded", function () {
   }
 
   function playButtonClickSound() {
-    playCustomOrSynth(CLICK_SOUND_URL, () => {
+    playCustomOrSynth(CLICK_SOUND_URL, function () {
       try {
         ensureAudioCtx();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(520, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
@@ -1065,12 +1136,12 @@ window.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-function playWheelTickSound() {
-    playCustomOrSynth(TICK_SOUND_URL, () => {
+  function playWheelTickSound() {
+    playCustomOrSynth(TICK_SOUND_URL, function () {
       try {
         ensureAudioCtx();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(780, audioCtx.currentTime);
         osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.035);
@@ -1085,19 +1156,20 @@ function playWheelTickSound() {
   }
 
   function playWinJingle() {
-    playCustomOrSynth(WIN_SOUND_URL, () => {
+    playCustomOrSynth(WIN_SOUND_URL, function () {
       try {
         ensureAudioCtx();
-        const melody = [
+        var melody = [
           [659.25, 0.00, 0.14], [659.25, 0.16, 0.14], [659.25, 0.32, 0.28],
           [659.25, 0.64, 0.14], [659.25, 0.80, 0.14], [659.25, 0.96, 0.28],
           [659.25, 1.28, 0.14], [783.99, 1.44, 0.14], [523.25, 1.60, 0.18], [587.33, 1.80, 0.14], [659.25, 1.96, 0.45]
         ];
-        melody.forEach(([freq, delay, dur]) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+        melody.forEach(function (item) {
+          var freq = item[0], delay = item[1], dur = item[2];
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
           osc.type = "triangle";
-          const t = audioCtx.currentTime + delay;
+          var t = audioCtx.currentTime + delay;
           osc.frequency.setValueAtTime(freq, t);
           gain.gain.setValueAtTime(0.16, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
@@ -1111,18 +1183,20 @@ function playWheelTickSound() {
   }
 
   function drawWheel() {
-    ctx.clearRect(0, 0, 400, 400);
+    ctx.clearRect(0, 0, 480, 480);
 
+    // Outer Gold Rim
     ctx.beginPath();
-    ctx.arc(cx, cy, radius + 11, 0, 2 * Math.PI);
+    ctx.arc(cx, cy, radius + 12, 0, 2 * Math.PI);
     ctx.fillStyle = "#111827";
     ctx.fill();
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 6;
     ctx.strokeStyle = "#ffd700";
     ctx.stroke();
 
-    for (let i = 0; i < PRIZES.length; i++) {
-      const angle = currentAngle + i * arc;
+    // Draw 9 Slices
+    for (var i = 0; i < numSlices; i++) {
+      var angle = currentAngle + i * arc;
       ctx.beginPath();
       ctx.fillStyle = PRIZES[i].color;
       ctx.moveTo(cx, cy);
@@ -1130,7 +1204,7 @@ function playWheelTickSound() {
       ctx.fill();
 
       ctx.strokeStyle = "#ffd700";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.save();
@@ -1139,25 +1213,27 @@ function playWheelTickSound() {
       ctx.fillStyle = "#ffffff";
       ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "right";
-      ctx.shadowColor = "rgba(0,0,0,0.85)";
-      ctx.shadowBlur = 4;
+      ctx.shadowColor = "rgba(0,0,0,0.9)";
+      ctx.shadowBlur = 5;
       ctx.fillText(PRIZES[i].label, radius - 22, 6);
       ctx.restore();
     }
-
-    const lightColors = ["#ffd700", "#ff3b30", "#4ade80", "#ffffff"];
-    for (let i = 0; i < 12; i++) {
-      const pegAngle = currentAngle + i * (Math.PI / 6);
-      const px = cx + Math.cos(pegAngle) * (radius - 6);
-      const py = cy + Math.sin(pegAngle) * (radius - 6);
+ // 18 Blinking Holiday Peg Lights (2 per slice)
+    var lightColors = ["#ffd700", "#ff3b30", "#4ade80", "#ffffff"];
+    var totalLights = numSlices * 2;
+    for (var j = 0; j < totalLights; j++) {
+      var pegAngle = currentAngle + j * ((2 * Math.PI) / totalLights);
+      var px = cx + Math.cos(pegAngle) * (radius - 7);
+      var py = cy + Math.sin(pegAngle) * (radius - 7);
       ctx.beginPath();
-      ctx.arc(px, py, 4.5, 0, 2 * Math.PI);
-      ctx.fillStyle = lightColors[(i + (lightBlink ? 1 : 0)) % lightColors.length];
+      ctx.arc(px, py, 5, 0, 2 * Math.PI);
+      ctx.fillStyle = lightColors[(j + (lightBlink ? 1 : 0)) % lightColors.length];
       ctx.fill();
     }
 
+    // Center Hub
     ctx.beginPath();
-    ctx.arc(cx, cy, 34, 0, 2 * Math.PI);
+    ctx.arc(cx, cy, 40, 0, 2 * Math.PI);
     ctx.fillStyle = "#991b1b";
     ctx.fill();
     ctx.lineWidth = 4;
@@ -1165,23 +1241,24 @@ function playWheelTickSound() {
     ctx.stroke();
 
     ctx.fillStyle = "#ffd700";
-    ctx.font = "bold 13px Arial";
+    ctx.font = "bold 15px Arial";
     ctx.textAlign = "center";
     ctx.fillText("XMAS", cx, cy + 5);
   }
   drawWheel();
 
-  setInterval(() => {
+  setInterval(function () {
     lightBlink = !lightBlink;
     if (!isSpinning) drawWheel();
   }, 600);
-function checkCooldown() {
-    const lastSpin = localStorage.getItem("zm_last_spin");
-    const btn = document.getElementById("spinBtn");
-    const box = document.getElementById("cooldownBox");
+
+  function checkCooldown() {
+    var lastSpin = localStorage.getItem("zm_last_spin");
+    var btn = document.getElementById("spinBtn");
+    var box = document.getElementById("cooldownBox");
 
     if (!lastSpin) return false;
-    const remaining = 86400000 - (Date.now() - parseInt(lastSpin));
+    var remaining = 86400000 - (Date.now() - parseInt(lastSpin, 10));
     if (remaining <= 0) {
       box.style.display = "none";
       if (!isSpinning) btn.disabled = false;
@@ -1190,15 +1267,17 @@ function checkCooldown() {
 
     btn.disabled = true;
     box.style.display = "block";
-    const hrs = Math.floor(remaining / 3600000);
-    const mins = Math.floor((remaining % 3600000) / 60000);
-    const secs = Math.floor((remaining % 60000) / 1000);
-    box.innerText = `🎅 Next Christmas spin available in: ${hrs}h ${mins}m ${secs}s`;
+    var hrs = Math.floor(remaining / 3600000);
+    var mins = Math.floor((remaining % 3600000) / 60000);
+    var secs = Math.floor((remaining % 60000) / 1000);
+    box.innerText = "🎅 Next Christmas spin available in: " + hrs + "h " + mins + "m " + secs + "s";
 
-    const savedCode = localStorage.getItem("zm_last_code");
-    const savedPrize = localStorage.getItem("zm_last_prize");
+    var savedCode = localStorage.getItem("zm_last_code");
+    var savedPrize = localStorage.getItem("zm_last_prize");
+    var savedNote = localStorage.getItem("zm_last_note");
     if (savedCode && savedPrize) {
-      document.getElementById("prizeText").innerText = `🎁 Won: ${savedPrize}`;
+      document.getElementById("prizeText").innerText = "🎁 Won: " + savedPrize;
+      document.getElementById("prizeNote").innerText = savedNote || "";
       document.getElementById("claimCmd").innerText = savedCode;
       document.getElementById("result").style.display = "block";
     }
@@ -1208,9 +1287,9 @@ function checkCooldown() {
   setInterval(checkCooldown, 1000);
 
   function pickWeightedPrize() {
-    const total = PRIZES.reduce((s, p) => s + p.weight, 0);
-    let r = Math.random() * total;
-    for (let i = 0; i < PRIZES.length; i++) {
+    var total = PRIZES.reduce(function (s, p) { return s + p.weight; }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < PRIZES.length; i++) {
       if (r < PRIZES[i].weight) return i;
       r -= PRIZES[i].weight;
     }
@@ -1221,12 +1300,12 @@ function checkCooldown() {
     function rightRotate(value, amount) {
       return (value >>> amount) | (value << (32 - amount));
     }
-    const maxWord = Math.pow(2, 32);
-    let result = "";
-    const words = [];
-    const asciiBitLength = ascii.length * 8;
-    const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    const k = [
+    var maxWord = Math.pow(2, 32);
+    var result = "";
+    var words = [];
+    var asciiBitLength = ascii.length * 8;
+    var hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var k = [
       0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
       0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
       0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
@@ -1238,39 +1317,40 @@ function checkCooldown() {
     ];
     ascii += "\x80";
     while ((ascii.length % 64) - 56) ascii += "\x00";
-    for (let i = 0; i < ascii.length; i++) {
-      const j = ascii.charCodeAt(i);
+    for (var i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
       words[i >> 2] |= j << (((3 - i) % 4) * 8);
     }
     words[words.length] = (asciiBitLength / maxWord) | 0;
     words[words.length] = asciiBitLength;
 
-    for (let j = 0; j < words.length; ) {
-      const w = words.slice(j, (j += 16));
-      const oldHash = hash.slice(0);
-      for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15], w2 = w[i - 2];
-        const a = hash[0], e = hash[4];
-        const temp1 = hash[7] +
+    for (var j = 0; j < words.length; ) {
+      var w = words.slice(j, (j += 16));
+      var oldHash = hash.slice(0);
+      for (var i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7] +
           (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
           ((e & hash[5]) ^ (~e & hash[6])) +
           k[i] +
           (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
         hash.unshift((temp1 + temp2) | 0);
         hash[4] = (hash[4] + temp1) | 0;
         hash.pop();
       }
-      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
     }
-    for (let i = 0; i < 8; i++) {
-      for (let j = 3; j + 1; j--) {
-        const b = (hash[i] >> (j * 8)) & 255;
-result += (b < 16 ? 0 : "") + b.toString(16);
-}
-}
-return result.substring(0, 8).toUpperCase();
-}
+    for (var i = 0; i < 8; i++) {
+      for (var j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? 0 : "") + b.toString(16);
+      }
+    }
+    return result.substring(0, 8).toUpperCase();
+  }
+
   window.spinWheel = function () {
     if (isSpinning || checkCooldown()) return;
 
@@ -1279,7 +1359,7 @@ return result.substring(0, 8).toUpperCase();
       return;
     }
 
-    const steamInput = document.getElementById("steamid").value.trim().toUpperCase();
+    var steamInput = document.getElementById("steamid").value.trim().toUpperCase();
     if (!steamInput || steamInput.length < 5) {
       alert("Please enter your exact SteamID from the game (type /spin in chat to see it)!");
       return;
@@ -1290,29 +1370,29 @@ return result.substring(0, 8).toUpperCase();
     isSpinning = true;
     document.getElementById("spinBtn").disabled = true;
 
-    const winIdx = pickWeightedPrize();
-    const prize = PRIZES[winIdx];
-    const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const raw = `${steamInput}|${prize.id}|${nonce}|${SECRET_SALT}`;
-    const sig = sha256(raw);
-    const claimCode = `/claim ${prize.id}-${nonce}-${sig}`;
+    var winIdx = pickWeightedPrize();
+    var prize = PRIZES[winIdx];
+    var nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+    var raw = steamInput + "|" + prize.id + "|" + nonce + "|" + SECRET_SALT;
+    var sig = sha256(raw);
+    var claimCode = "/claim " + prize.id + "-" + nonce + "-" + sig;
 
-    const targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
-    const totalRotation = (Math.PI * 12) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-    const startAngle = currentAngle;
-    const duration = 4600;
-    const startTime = performance.now();
-    let lastPegIndex = -1;
+    var targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
+    var totalRotation = (Math.PI * 12) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    var startAngle = currentAngle;
+    var duration = 4800;
+    var startTime = performance.now();
+    var lastPegIndex = -1;
 
     function animate(now) {
-      const elapsed = now - startTime;
-      const t = Math.min(elapsed / duration, 1);
-      const ease = 1 - Math.pow(1 - t, 3.2);
+      var elapsed = now - startTime;
+      var t = Math.min(elapsed / duration, 1);
+      var ease = 1 - Math.pow(1 - t, 3.2);
       currentAngle = startAngle + totalRotation * ease;
       drawWheel();
 
-      const pegArc = Math.PI / 6;
-      const currentPeg = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / pegArc);
+      var pegArc = (2 * Math.PI) / (numSlices * 2);
+      var currentPeg = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / pegArc);
       if (currentPeg !== lastPegIndex) {
         lastPegIndex = currentPeg;
         playWheelTickSound();
@@ -1325,10 +1405,12 @@ return result.substring(0, 8).toUpperCase();
         localStorage.setItem("zm_last_spin", Date.now().toString());
         localStorage.setItem("zm_last_code", claimCode);
         localStorage.setItem("zm_last_prize", prize.label);
+        localStorage.setItem("zm_last_note", prize.note);
 
         playWinJingle();
 
-        document.getElementById("prizeText").innerText = `🎄 You Won: ${prize.label}!`;
+        document.getElementById("prizeText").innerText = "🎄 You Won: " + prize.label + "!";
+        document.getElementById("prizeNote").innerText = prize.note;
         document.getElementById("claimCmd").innerText = claimCode;
         document.getElementById("result").style.display = "block";
         checkCooldown();
@@ -1338,28 +1420,29 @@ return result.substring(0, 8).toUpperCase();
   };
 
   window.copyClaimCode = function () {
-    const codeText = document.getElementById("claimCmd").innerText;
-    navigator.clipboard.writeText(codeText).then(() => {
-      const btn = document.getElementById("copyBtn");
+    var codeText = document.getElementById("claimCmd").innerText;
+    navigator.clipboard.writeText(codeText).then(function () {
+      var btn = document.getElementById("copyBtn");
       btn.innerText = "Copied!";
-      setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+      setTimeout(function () { btn.innerText = "Copy"; }, 2000);
     });
   };
-
-  const snowCanvas = document.getElementById("snow");
-  const sctx = snowCanvas.getContext("2d");
-  let flakes = [];
+var snowCanvas = document.getElementById("snow");
+  var sctx = snowCanvas.getContext("2d");
+  var flakes = [];
 
   function initSnow() {
     snowCanvas.width = window.innerWidth;
     snowCanvas.height = window.innerHeight;
-    flakes = Array.from({ length: 65 }, () => ({
-      x: Math.random() * snowCanvas.width,
-      y: Math.random() * snowCanvas.height,
-      r: 1.5 + Math.random() * 3,
-      vy: 0.6 + Math.random() * 1.4,
-      vx: (Math.random() - 0.5) * 0.6
-    }));
+    flakes = Array.from({ length: 65 }, function () {
+      return {
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.5 + Math.random() * 3,
+        vy: 0.6 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.6
+      };
+    });
   }
   initSnow();
   window.addEventListener("resize", initSnow);
@@ -1368,7 +1451,7 @@ return result.substring(0, 8).toUpperCase();
     sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
     sctx.fillStyle = "rgba(255, 255, 255, 0.8)";
     sctx.beginPath();
-    flakes.forEach(f => {
+    flakes.forEach(function (f) {
       f.x += f.vx;
       f.y += f.vy;
       if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
