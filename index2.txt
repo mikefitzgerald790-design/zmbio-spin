@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZM Biohazard — Official WebPage &amp; Christmas Reward Wheel</title>
+<style>
+  :root {
+    --card-bg: rgba(12, 20, 32, 0.90);
+    --xmas-red: #e11d48;
+    --xmas-green: #16a34a;
+    --xmas-gold: #ffd700;
+    --ice-blue: #7dd3fc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 25%, #0e1e33 0%, #060a14 85%);
+    color: #f8fafc;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 50px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Top Hero Banner Container */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    z-index: 2;
+    background: #050811;
+  }
+
+  .hero-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 310px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-banner::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45px;
+    background: linear-gradient(to bottom, transparent, rgba(6, 10, 20, 0.95));
+    pointer-events: none;
+  }
+
+  /* Festive Christmas Divider Line */
+  .xmas-divider {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 10px 16px;
+    margin-bottom: 24px;
+    background: linear-gradient(90deg, rgba(153, 27, 27, 0.25), rgba(20, 83, 45, 0.35), rgba(153, 27, 27, 0.25));
+    border-top: 2px solid var(--xmas-gold);
+    border-bottom: 2px solid var(--xmas-gold);
+    box-shadow: 0 4px 22px rgba(255, 215, 0, 0.22);
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 3px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+      45deg,
+      #dc2626,
+      #dc2626 10px,
+      #ffffff 10px,
+      #ffffff 20px,
+      #16a34a 20px,
+      #16a34a 30px
+    );
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  }
+
+  .divider-icons {
+    font-size: 18px;
+    letter-spacing: 6px;
+    white-space: nowrap;
+    filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.65));
+  }
+
+  /* Two-Column Main Layout */
+  .main-grid {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1220px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1.25fr 460px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+      max-width: 580px;
+    }
+  }
+
+  .wheel-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+    top: 18px;
+    gap: 20px;
+  }
+
+  @media (max-width: 980px) {
+    .wheel-col {
+      position: static;
+    }
+  }
+
+  .wheel-header {
+    text-align: center;
+    width: 100%;
+  }
+
+  .badge {
+    background: linear-gradient(90deg, rgba(225, 29, 72, 0.25), rgba(22, 163, 74, 0.25));
+    border: 1px solid rgba(255, 215, 0, 0.55);
+    color: var(--xmas-gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    display: inline-block;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #ffffff, #ffd700, #ff6b8b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    filter: drop-shadow(0 2px 10px rgba(0,0,0,0.8));
+  }
+
+  p.sub {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin: 6px 0 0;
+    text-align: center;
+  }
+
+  .card {
+    width: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 215, 0, 0.35);
+    border-radius: 22px;
+    padding: 24px 22px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8), 0 0 35px rgba(225, 29, 72, 0.18);
+  }
+
+  /* Side Info & Rules Styling */
+  .info-card {
+    text-align: left;
+  }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(22, 163, 74, 0.16));
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+
+  .welcome-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--xmas-gold);
+    letter-spacing: 0.3px;
+  }
+
+  .info-section {
+    margin-bottom: 26px;
+  }
+
+  .info-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+  }
+
+  .info-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 10px;
+  }
+
+  .info-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .team-red {
+    color: #fb7185;
+    font-weight: 700;
+  }
+
+  .team-blue {
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+
+  .highlight-gold {
+    color: var(--xmas-gold);
+    font-weight: 700;
+  }
+
+  code {
+    background: rgba(5, 8, 17, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    color: var(--xmas-gold);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+
+  /* Lurker Ability Sub-List */
+  .ability-list {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    background: rgba(6, 11, 22, 0.65);
+    border-left: 3px solid var(--ice-blue);
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ability-item {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  .ability-item strong {
+    color: var(--ice-blue);
+  }
+
+  /* Bullet Lists for Content / VIP / Admin */
+  .styled-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .styled-list li {
+    position: relative;
+    padding: 9px 12px 9px 28px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 10px;
+    top: 9px;
+    color: var(--xmas-gold);
+    font-size: 12px;
+  }
+
+  .styled-list li a {
+    color: var(--xmas-gold);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Rule Cards */
+  .rule-block {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--xmas-red);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .rule-block:nth-child(even) {
+    border-left-color: var(--xmas-green);
+  }
+
+  .rule-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-heading {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 6px;
+  }
+
+  .rule-body {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .sub-rule {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(6, 11, 22, 0.65);
+    border-left: 3px solid var(--xmas-gold);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .sub-rule-heading {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin: 0 0 4px;
+  }
+
+  .sub-rule-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  /* Wheel Card Styling */
+  .wheel-card {
+    text-align: center;
+  }
+
+  .input-group {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ice-blue);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(6, 11, 22, 0.9);
+    color: #fff;
+    font-size: 15px;
+    font-family: monospace;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--xmas-gold);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
+  }
+
+  .wheel-stage {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    margin: 14px auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 17px solid transparent;
+    border-right: 17px solid transparent;
+    border-top: 32px solid var(--xmas-gold);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.9));
+    z-index: 10;
+  }
+
+  canvas#wheel {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 34px rgba(255, 215, 0, 0.28), inset 0 0 16px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Rules Agreement Checkbox Box */
+  .agreement-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: rgba(225, 29, 72, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .agreement-box.agreed {
+    background: rgba(22, 163, 74, 0.16);
+    border-color: rgba(74, 222, 128, 0.55);
+    cursor: default;
+  }
+
+  .agreement-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .agreement-box.agreed input[type="checkbox"] {
+    cursor: not-allowed;
+  }
+
+  .agreement-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #f1f5f9;
+    user-select: none;
+  }
+
+  .spin-btn {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(135deg, #dc2626 0%, #15803d 100%);
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .spin-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 215, 0, 0.35);
+  }
+
+  .spin-btn:disabled {
+    background: #1e293b;
+    border-color: #334155;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .cooldown-box {
+    display: none;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--xmas-gold);
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+
+  #result {
+    display: none;
+    margin-top: 20px;
+    padding: 16px;
+    background: linear-gradient(180deg, rgba(22, 163, 74, 0.2), rgba(10, 18, 30, 0.95));
+    border: 1px solid #22c55e;
+    border-radius: 14px;
+    animation: popIn 0.35s ease-out;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .prize-won {
+    font-size: 20px;
+    font-weight: 800;
+    color: #4ade80;
+    margin-bottom: 6px;
+  }
+
+  .prize-note {
+    font-size: 12px;
+    color: #fde68a;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .claim-hint {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+  }
+
+  .code-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .code-box {
+    flex: 1;
+    background: #050811;
+    border: 1px dashed var(--xmas-gold);
+    color: var(--xmas-gold);
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 8px;
+    border-radius: 8px;
+    user-select: all;
+    overflow-x: auto;
+  }
+
+  .copy-btn {
+    background: var(--xmas-gold);
+    color: #000;
+    border: none;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Expanded 9-Prize Legend */
+  .prizes-legend {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  @media (max-width: 440px) {
+    .prizes-legend {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .legend-item {
+    font-size: 12px;
+    color: #f1f5f9;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 7px 10px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .legend-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .legend-odds {
+    font-size: 10.5px;
+    color: #94a3b8;
+    font-family: monospace;
+  }
+
+  .legend-item.full-span {
+    grid-column: 1 / -1;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: rgba(255, 215, 0, 0.08);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* VIP & Contact Card on Right Side */
+  .vip-card {
+    text-align: center;
+    border-color: rgba(125, 211, 252, 0.45);
+  }
+
+  .vip-title {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--xmas-gold);
+  }
+
+  .vip-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0 0 14px;
+  }
+
+  .tg-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border: 1px solid rgba(125, 211, 252, 0.6);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .tg-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(125, 211, 252, 0.4);
+  }
+
+  .paypal-soon {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+    canvas#snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 👇 PASTE THIS NEW CSS BLOCK HERE 👇 */
+  @keyframes jackpotShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-8px, -6px) rotate(-1deg); }
+    20% { transform: translate(8px, 6px) rotate(1deg); }
+    30% { transform: translate(-9px, 4px) rotate(-1.2deg); }
+    40% { transform: translate(9px, -5px) rotate(1.2deg); }
+    50% { transform: translate(-6px, 7px) rotate(-0.8deg); }
+    60% { transform: translate(7px, -6px) rotate(0.8deg); }
+    70% { transform: translate(-5px, -4px) rotate(-0.5deg); }
+    80% { transform: translate(5px, 5px) rotate(0.5deg); }
+    90% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+  }
+
+  body.screen-shake {
+    animation: jackpotShake 0.45s infinite;
+    overflow-x: hidden;
+  }
+
+  canvas#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+
+<!-- Top CSO Zombie Banner -->
+<div class="hero-banner">
+  <img src="csozmbio.jpg" alt="ZM Biohazard Banner" />
+</div>
+
+<!-- Christmas Candy-Cane & Ornament Divider Line -->
+<div class="xmas-divider">
+  <div class="divider-line"></div>
+  <div class="divider-icons">🎄 ❄️ 🎁 ❄️ 🎄</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- Main Two-Column Content -->
+<div class="main-grid">
+
+  <!-- LEFT SIDE: Complete Server Guide & Rules -->
+  <div class="card info-card">
+
+    <!-- Welcome Section -->
+    <div class="welcome-banner">
+      <h2 class="welcome-title">Welcome to the Official ZMBio WebPage</h2>
+      <p class="info-text">
+        This is a webpage specifically designed for the CS 1.6 (Counter-Strike 1.6) server <strong>ZMBio</strong>, or <strong>[ZM] Zombie Mode // Biohazard</strong>.
+      </p>
+      <p class="info-text">
+        You will be revolving around this webpage for spins, prizes, rules and information regarding the server; anything outside of this webpage or not from the owner may be false information and it is highly advised that you do not trust them without confirmation as prior said, from the owner or from this webpage. Anything revolving this and the server is subject to change in the future.
+      </p>
+    </div>
+
+    <!-- Information Regarding the Server -->
+    <div class="info-section">
+      <h2 class="section-title">☣️ Information Regarding the Server</h2>
+      <p class="info-text">
+        This server is a custom-made server, coded into certain customized places and put into work—this is a short breakdown of what the server includes.
+      </p>
+      <p class="info-text">
+        Zombie classes are classes from which the player has to earn levels to reach certain classes; the current zombie models are subject to change and any suggestion will be appreciated to be added into the server, that is, if the majority also wants that specific zombie and with that specific advantage.
+      </p>
+      <p class="info-text">
+        To reach the specific zombie classes during the edit in which I'm making this, you must level up by playing, killing zombies and infecting humans. There are zombie models to reach with a <span class="highlight-gold">VIP privilege</span>, though you still need a high level to unlock it, meaning you have to play for it.
+      </p>
+    </div>
+
+    <!-- Server Economy -->
+    <div class="info-section">
+      <h2 class="section-title">💰 Server Economy</h2>
+      <p class="info-text">
+        This server uses (currently and is subject to change) only one economic currency, that is <span class="highlight-gold">AP</span>. With AP you can buy everything on the server—well, except permanent VIP or other administrative privileges. We also have a built-in <code>/donate</code> command, which can be used to donate to certain players (like friends), though there's a limit and the rules of donating apply.
+      </p>
+      <p class="info-text">
+        We have a <strong>Custom Shop by OciXCrom</strong>, designed by the server Owner and made into a certain way to adapt with the server. People can use their AP by clicking <code>M, 2</code> to open the shop and buy specific items to help them survive (the items and costs are subject to change). Some items have special advantages to survive in specific places; some people are aware and some aren't—I will not disclose it, you have to find out yourself (wink).
+      </p>
+      <p class="info-text">
+        <strong>Zombie Extra Items</strong> help specific zombies (the Buyers) to survive and attack humans more aggressively, whether it's <em>Zombie Madness</em> and immunity, reduced damage from shields, or a cheat code (<em>Infection Bomb</em>, that can be bypassed (wink)) to infect humans. These of course are subject to change and players are allowed to hand ideas out for the server to earn compensation or a specific helper privilege with an admin flag.
+      </p>
+    </div>
+
+        <!-- Custom Special Gamemode -->
+    <div class="info-section">
+      <h2 class="section-title">👁️ Custom Special Gamemode</h2>
+      <p class="info-text">
+        The special parts about the server are the <strong>Evolutions</strong> (currently under development but are active) and the <strong>Lurker Gamemode</strong> (subject to change).
+      </p>
+      <p class="info-text">
+        <strong>Evolutions</strong> are specific upgrade parts humans/zombies can buy to improve their survivability, have extra speed, gravity and transparency (visibility/invisibility) and extra damage increase alongside the armor increase. For zombies there are also special evolution parts (in which more are being added) such as the <strong>Second Wind Evolution</strong>, which allows zombies to retrieve their life back if they die, though there's a probability this could happen.
+      </p>
+      <p class="info-text">
+        The <strong>Lurker Gamemode</strong> is a specially designed gamemode by <span class="highlight-gold">75AP</span>, that involves a stalker at high speed and low gravity, with low HP and an instant killing ability (subject to change). The Lurker has an ability to:
+      </p>
+      <div class="ability-list">
+        <div class="ability-item">
+          <strong>a)</strong> Stay still and be completely invisible to any person in sight, though there's a wind noise to indicate the human where the Lurker is; alongside that, the humans have a heavier heartbeat when they get closer to the Lurker.
+        </div>
+        <div class="ability-item">
+          <strong>b)</strong> Hold <code>E</code> while jumping on a wall to stick to the wall, though this is still currently under development but is active with some bugs.
+        </div>
+        <div class="ability-item">
+          <strong>c)</strong> <strong>The Screaming Ability:</strong> The Lurker can hold <code>L</code> to scream near humans, causing both individuals to have their screen shaken in red. Upon screaming the Lurker gains HP, and if the human is near the Lurker while the Lurker is screaming, they will be damaged a certain amount of HP.
+        </div>
+      </div>
+    </div>
+
+    <!-- FastDL -->
+    <div class="info-section">
+      <h2 class="section-title">⚡ This Server Uses FastDL</h2>
+      <p class="info-text">
+        <strong>FastDL</strong> is a server advantage to download heavy files from a 3rd party website and not having to sit waiting at the CS 1.6 client to install them with CS 1.6's slow downloading system. This means that you will be in the server in a shorter time interval, depending on the weight and the changes the server has made containing heavy files. This is at your advantage—instead of waiting, you'll be in the server way faster than waiting for an hour or half.
+      </p>
+    </div>
+
+    <!-- Content of Server -->
+    <div class="info-section">
+      <h2 class="section-title">📦 Content of Server</h2>
+      <ul class="styled-list">
+        <li><strong>Free VIP for newcomers</strong> (you must contact owner upon joining).</li>
+        <li><strong>Potential Knife Menu</strong> if players suggest.</li>
+        <li><strong>Looking for Server Moderators and Helpers.</strong></li>
+        <li><strong>Boost = Free VIP</strong> for one month.</li>
+        <li>This server uses <strong>only one currency</strong> (AP / AmmoPacks).</li>
+        <li><strong>Custom made zombie classes</strong> that support: levels, perks, privileges.</li>
+      </ul>
+    </div>
+
+    <!-- How to Obtain VIP -->
+    <div class="info-section">
+      <h2 class="section-title">👑 In What Ways Can One Obtain VIP?</h2>
+      <ul class="styled-list">
+        <li>Players can be awarded VIP via <strong>activity, experience and overall behavior</strong>.</li>
+        <li>Players can be awarded <strong>FULL VIP via paying $2.99 a month</strong>.</li>
+        <li>Players can be awarded VIP via <strong>different plugin suggestions</strong> and offering help and recommendations if accepted by the owner.</li>
+        <li>Players can be awarded partial VIP via <strong>server boosting</strong>, depending on how many boosts (x amount of boosts for y amount of VIP flags).</li>
+        <li>Want to obtain VIP right now? Contact <a href="https://t.me" target="_blank">t.me/T75AP</a> instantly.</li>
+      </ul>
+    </div>
+
+    <!-- How to Obtain ADMIN -->
+    <div class="info-section">
+      <h2 class="section-title">🛡️ In What Ways Can One Obtain ADMIN?</h2>
+      <ul class="styled-list">
+        <li>Players can obtain <strong>trial ADMIN</strong> if applications are sent to the Moderator or the Owner <em>(applications currently unavailable)</em>.</li>
+        <li>Players can obtain <strong>limited ADMIN</strong> if they spend a considerable amount of time online in the server (approx. 200h — alongside with palatable amount of kills).</li>
+        <li>Players can obtain ADMIN if they offer for <strong>administrative help to modify buggy server behavior</strong>.</li>
+        <li>Players can obtain ADMIN if they are already a <strong>server owner that is popularized</strong> (usually comes with a special prefix rather than admin flags).</li>
+        <li><strong>Players cannot pay to become an ADMIN.</strong></li>
+        <li>Boosting will not affect your admin palatability.</li>
+      </ul>
+    </div>
+
+    <!-- What is ZMBio -->
+    <div class="info-section">
+      <h2 class="section-title">🧟 What is ZMBio // [ZM] Zombie Mode // Biohazard?</h2>
+      <p class="info-text">
+        ZMBio or <strong>[ZM] Zombie Mode // Biohazard</strong> is a Counter-Strike 1.6 server run by <span class="highlight-gold">75AP</span>. It is a <strong>ZP4.3</strong> server, an apocalyptic mode designed as Zombies VS Humans.
+      </p>
+      <p class="info-text">
+        Zombies are usually assigned as <span class="team-red">Terrorists (the Red Team)</span> and Humans/Survivors are characterised with the <span class="team-blue">Counter-Terrorism team (the Blue Team)</span>. I've made this webpage specifically for the spin wheel; the Discord server for which I will be running officially has not been yet made, so I will leave the server rules here and other certain violations in which I will hold the player responsible for, regardless if it's: bug abuse (server or web), self-promotion, harmful intent against any of my software/server, etc.
+      </p>
+      <p class="info-text">
+        Anyone who will be seen in violation of certain rules or even attempting to find loopholes and excuse themselves, they will still be held responsible for the opportunity cost. The rules are as they are listed below:
+      </p>
+    </div>
+
+    <!-- Server Rules -->
+    <div class="info-section">
+      <h2 class="section-title">📜 What are the rules of this server?</h2>
+
+      <!-- Rule 1 -->
+      <div class="rule-block">
+        <div class="rule-heading">1. You must not self-promote or promote at all</div>
+        <p class="rule-body">
+          I have built in a special plugin that detects and permanently bans those whose purpose is solely promoting either their server or a different platform. Please abstain from breaking this rule because there will be no admins to ban you, there will be plugins and their bans are permanent and they're SteamID bans or AddIp bans, which means the plugin writes down the IP of the violator if only they'd meet the criteria. The criteria is as follows: your messages must not contain domain names (e.g: <code>.com</code>, <code>.net</code>, <code>connect (ip)..</code>) and if you've been banned accidentally because of the plugin, please advise the owner of the server to lift the ban; you can also appeal for a ban lift if you've violated this rule.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">1.a. You must not self-promote IP Addresses of certain servers, though you can mention them</div>
+          <p class="sub-rule-body">
+            The plugin also detects <code>(connect to server)</code> parameters and writes your IP to ban. If you somehow find a loophole to bypass the plugin, any admin online is obligated to permanently ban you for violating the rules of the server and acting with harmful intent.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 2 -->
+      <div class="rule-block">
+        <div class="rule-heading">2. You can tease, but there must not be extreme toxicity</div>
+        <p class="rule-body">
+          Teasing and humbling certain players is allowed, slight toxicity can be tolerated, but if your toxicity makes another certain person feel a certain terrible way, you will meet the consequences of breaking this rule. The consequences of this rule vary from the level of intensity, level of toxicity and the victim's state after it. Yes, permanent bans are possible too, so there will be no loopholes here, you're gone by your SteamID. Meeting the criteria of a ban should also break the other rules that are as following below; the more intensive your toxicity is, the heavier the consequences are.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">2.a. You must be polite to newcomers, if you're a veteran</div>
+          <p class="sub-rule-body">
+            New players are the light of the server; they can invite friends or other certain people on the server so you together can play and have fun. If you intentionally act toxic as a part of this community, I assure you we have nothing to do with you, and an admin in sight is permitted to mute you for a certain interval.
+          </p>
+        </div>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">2.b. You must not use grotesque language or disgusting jokes</div>
+          <p class="sub-rule-body">
+            Any language that involves jokes of sexual harassment, the liking of children and other factors, will instantly get you muted for a certain interval. If you continue, you may be spared with a temporary ban, and after you have a certain amount of warnings, you get banned by your SteamID. We will not be tolerating real-world disgusting issues being treated as jokes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 3 -->
+      <div class="rule-block">
+        <div class="rule-heading">3. Keep political protests out of this server</div>
+        <p class="rule-body">
+          Please, do not bring any real-world issues into this server; this is not a server to make people aware of certain things, this is a game to play, not a protesting environment. And when I say political protests, I mean don't be annoying with your political opinions and promote them condescendingly over someone else's opinion. You're allowed to talk about politics in this server, but not protest them for awareness. Violating this rule will meet you with a warning before a mute.
+        </p>
+      </div>
+
+      <!-- Rule 4 -->
+      <div class="rule-block">
+        <div class="rule-heading">4. Do not abuse server bugs if the owner had forgotten to debug</div>
+        <p class="rule-body">
+          If you somehow find a bug and use it for a disadvantage against other players, you will be seen and you will meet the consequences for this certain rule. The punishment also varies from the intensity of the abuse of the bug. If you abuse an AP glitch that gives you infinite AP, you will be noticed and asked for your AP, your playtime will be inspected and you will have your AP removed by a certain AP. Please advise the server administrators or the owner of a bug you find; it is not fair for anyone to abuse bugs against other people's advantages. I have added other AP rewarding plugins nonetheless for this reason.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">4.a. Do not hack or use certain hack clients and programs on this server</div>
+          <p class="sub-rule-body">
+            You will be instantly banned in doing so, you will not be able to appeal, and your IP, SteamID and nick will all meet a permanent ban. Bugs are annoying enough for me to deal with people's hacks.
+          </p>
+        </div>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">4.b. Do not leave bugs unwanted to solve</div>
+          <p class="sub-rule-body">
+            If you notice any bug that causes something to glitch in the server, advise the owner; in doing this you might receive a compensation for your help. This is stated in the server advertisements. This rule mainly tells players to be fair, and use their skill to play, not 3rd party hacks or abusing bugs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 5 -->
+      <div class="rule-block">
+        <div class="rule-heading">5. Do not farm with Alts or other clients</div>
+        <p class="rule-body">
+          Farming is not the purpose of the server; you must not use any alt or client to solve math equations and/or stay inactive as you kill them and farm AP off from them. If you're seen by an admin, you will be IP banned and/or your AP will be reversed into negatives, blocking you from ever buying from the shop ever again. Appealing for this certain consequence is hard because you must logically ask yourself, "How will the admins trust me again?" The answer is, I don't know, the admins do.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">5.a. Farming from friends, if they allow it is okay, but there's a limit</div>
+          <p class="sub-rule-body">
+            If you need a certain amount of AP to buy an evolution, you can ask your friend and if they volunteer, they can farm. But you must not turn this into an environment of people farming AP; you and your friend will be met with negative quantities of AP, or even a temporary ban.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 6 -->
+      <div class="rule-block">
+        <div class="rule-heading">6. The rules apply to everyone, and I mean everyone</div>
+        <p class="rule-body">
+          Don't worry, if you think that these rules only apply to you, they also apply to me, and the administrators—nobody gets a free pass to be a douchebag or use gamebreaking bugs. If you see an admin behave in a disgusting way, or not follow certain rules, you must advise the Owner of this behavior so their administration perks can be revoked. The procedure afterwards is an Admin Privilege Revoke procedure, where the admin has to appeal and issue an apology before getting a chance to have their perks again.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">6.a. Certain players will be more special because of their veteran status, they're also not free from responsibility</div>
+          <p class="sub-rule-body">
+            This is not a friends-only server for me to be biased when there's disgusting behavior going on. Players such as veterans, VIPs or supporters will not be free from bans if they've violated the server rules under a certain criteria. Now this is worthy of mention: <strong>If you've bought VIP privileges, you haven't bought a pass from the rules.</strong> I will not be responsible for your unhappiness with your payment after violating the rules. The server contains a link for everyone to see these rules; if you walk past them and buy VIP just to act like a terrible client, your perks will be removed and the rules will completely apply to you and you must take responsibility.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE: Expanded 9-Slice Spin Wheel & VIP Contact Card -->
+  <div class="wheel-col">
+
+    <div class="wheel-header">
+      <div class="badge">🎅 Holiday Reward Event 🎅</div>
+      <h1>Christmas Spin Wheel</h1>
+      <p class="sub">Spin once every 24 hours for AP, Special Modes, Prefixes &amp; VIP!</p>
+    </div>
+
+    <div class="card wheel-card">
+      <div class="input-group">
+        <label for="steamid">Your In-Game SteamID (Type /spin in chat)</label>
+        <input type="text" id="steamid" placeholder="STEAM_0:1:12345678" autocomplete="off" />
+      </div>
+
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="480" height="480"></canvas>
+      </div>
+
+      <!-- Mandatory Rules Agreement Checkbox (Locks once checked & saves) -->
+      <label class="agreement-box" id="agreementBox" for="rulesAgree">
+        <input type="checkbox" id="rulesAgree" />
+        <span class="agreement-text">
+          <strong>I claim all responsibility if i violate any server rules, i have read the rules thoroughly.</strong>
+        </span>
+      </label>
+
+      <button id="spinBtn" class="spin-btn" onclick="spinWheel()">🎁 Spin The Wheel 🎁</button>
+      <div id="cooldownBox" class="cooldown-box"></div>
+
+      <div id="result">
+        <div class="prize-won" id="prizeText"></div>
+        <div class="prize-note" id="prizeNote"></div>
+        <div class="claim-hint">Paste this command into CS 1.6 chat or console to claim:</div>
+        <div class="code-row">
+          <div class="code-box" id="claimCmd"></div>
+          <button class="copy-btn" id="copyBtn" onclick="copyClaimCode()">Copy</button>
+        </div>
+      </div>
+
+      <div class="prizes-legend">
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#dc2626;"></span>+10 Ammo Packs</span>
+          <span class="legend-odds">Common</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#15803d;"></span>+50 Ammo Packs</span>
+          <span class="legend-odds">Uncommon</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#b91c1c;"></span>+100 Ammo Packs</span>
+          <span class="legend-odds">Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#0284c7;"></span>Start Lurker Mode</span>
+          <span class="legend-odds">Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#7c3aed;"></span>Nemesis / Survivor</span>
+          <span class="legend-odds">Epic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#047857;"></span>+1 Random /evo Rank</span>
+          <span class="legend-odds">Epic</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#d97706;"></span>+250 Ammo Packs</span>
+          <span class="legend-odds">Very Rare</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#db2777;"></span>Custom 7-Day Prefix</span>
+          <span class="legend-odds">Ultra Rare</span>
+        </div>
+                <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#ca8a04;"></span>Free VIP for 1 Week</span>
+          <span class="legend-odds">0.2% Mythic</span>
+        </div>
+        <div class="legend-item full-span">
+          <span class="legend-left"><span class="dot" style="background:#06b6d4;"></span><strong>ULTRA JACKPOT: Custom Skin of Choice</strong></span>
+          <span class="legend-odds" style="color:#ffd700;">0.1% Legend</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP & Owner Contact Card -->
+    <div class="card vip-card">
+      <h3 class="vip-title">👑 Get Full VIP ($2.99 / Month)</h3>
+      <p class="vip-desc">
+        Unlock exclusive VIP zombie models, Banana/VIP skins, +35% Ammo Packs, and special perks! Contact <strong>75AP</strong> on Telegram with your SteamID to activate:
+      </p>
+      <a class="tg-btn" href="https://t.me" target="_blank">✈️ Message Owner on Telegram (t.me/T75AP)</a>
+      <div class="paypal-soon">💳 Direct PayPal checkout ($2.99/mo) coming soon.</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+  // 👇 REPLACE THOSE 3 SOUND LINES WITH THESE 6 👇
+  var CLICK_SOUND_URL   = "";
+  var TICK_SOUND_URL    = "";
+  var WIN_SOUND_URL     = "";            
+  var RARE_SOUND_URL    = "winner.wav";    
+  var JACKPOT_SOUND_1   = "BOWBOWBOW.wav"; 
+  var JACKPOT_SOUND_2   = "yay.wav";       
+
+  // MUST MATCH SECRET_SALT IN YOUR AMXX PLUGIN!
+  var SECRET_SALT = "ZMBIO_75AP_SECRET_991";
+
+  // 9 Expanded Prizes
+    var PRIZES = [
+    { id: 1,  label: "+10 AP",        color: "#dc2626", weight: 70,  note: "Adds +10 Ammo Packs directly to your account." },
+    { id: 2,  label: "+50 AP",        color: "#15803d", weight: 30,  note: "Adds +50 Ammo Packs directly to your account." },
+    { id: 3,  label: "+100 AP",       color: "#b91c1c", weight: 10,  note: "Adds +100 Ammo Packs directly to your account." },
+    { id: 4,  label: "Lurker Mode",   color: "#0284c7", weight: 10,  note: "Opens the Next-Round Lurker Menu (Select Player, Yourself, or Nobody)." },
+    { id: 5,  label: "Nem/Surv Mode", color: "#7c3aed", weight: 5,   note: "Opens the Nemesis / Survivor Menu to pick the mode and target player." },
+    { id: 6,  label: "Random /evo",   color: "#047857", weight: 4,   note: "Randomly upgrades one of your Human or Zombie /evo traits by +1 Rank!" },
+    { id: 7,  label: "+250 AP",       color: "#d97706", weight: 2,   note: "Adds +250 Ammo Packs directly to your account." },
+    { id: 8,  label: "Custom Prefix", color: "#db2777", weight: 0.5, note: "Opens the Custom Prefix Designer Menu to create your own 7-day chat tag!" },
+    { id: 9,  label: "7-Day VIP",     color: "#ca8a04", weight: 0.2, note: "JACKPOT! Unlocks Free VIP privileges for 1 full week!" },
+    { id: 10, label: "Custom Skin",   color: "#0891b2", weight: 0.1, note: "ULTRA JACKPOT! Claim in-game to get a verified Telegram ticket for your custom skin (t.me/T75AP)!" }
+  ];
+
+
+  // Permanent Rules Agreement Checkbox Logic
+  var rulesCheckbox = document.getElementById("rulesAgree");
+  var agreementBox = document.getElementById("agreementBox");
+
+  function lockAgreement() {
+    rulesCheckbox.checked = true;
+    rulesCheckbox.disabled = true;
+    agreementBox.classList.add("agreed");
+    localStorage.setItem("zmbio_rules_agreed", "true");
+  }
+
+  if (localStorage.getItem("zmbio_rules_agreed") === "true") {
+    lockAgreement();
+  }
+
+  rulesCheckbox.addEventListener("change", function () {
+    if (this.checked) {
+      lockAgreement();
+    }
+  });
+
+  var canvas = document.getElementById("wheel");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var cx = 240, cy = 240, radius = 224;
+  var numSlices = PRIZES.length;
+  var arc = (2 * Math.PI) / numSlices;
+  var currentAngle = 0;
+  var isSpinning = false;
+  var lightBlink = false;
+
+  var savedSteam = localStorage.getItem("zm_saved_steamid");
+  if (savedSteam) document.getElementById("steamid").value = savedSteam;
+
+  var audioCtx = null;
+  function ensureAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function playCustomOrSynth(url, fallbackFn) {
+    if (url) {
+      try {
+        var snd = new Audio(url);
+        snd.play().catch(function () { fallbackFn(); });
+        return;
+      } catch (e) {}
+    }
+    fallbackFn();
+  }
+
+  function playButtonClickSound() {
+    playCustomOrSynth(CLICK_SOUND_URL, function () {
+      try {
+        ensureAudioCtx();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.095);
+      } catch (e) {}
+    });
+  }
+
+  function playWheelTickSound() {
+    playCustomOrSynth(TICK_SOUND_URL, function () {
+      try {
+        ensureAudioCtx();
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(780, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
+    });
+  }
+
+  function playWinJingle() {
+    playCustomOrSynth(WIN_SOUND_URL, function () {
+      try {
+        ensureAudioCtx();
+        var melody = [
+          [659.25, 0.00, 0.14], [659.25, 0.16, 0.14], [659.25, 0.32, 0.28],
+          [659.25, 0.64, 0.14], [659.25, 0.80, 0.14], [659.25, 0.96, 0.28],
+          [659.25, 1.28, 0.14], [783.99, 1.44, 0.14], [523.25, 1.60, 0.18], [587.33, 1.80, 0.14], [659.25, 1.96, 0.45]
+        ];
+        melody.forEach(function (item) {
+          var freq = item[0], delay = item[1], dur = item[2];
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "triangle";
+          var t = audioCtx.currentTime + delay;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        });
+      } catch (e) {}
+    });
+  }
+function triggerJackpotCelebration() {
+    try { new Audio(JACKPOT_SOUND_1).play().catch(function () {}); } catch (e) {}
+    try { new Audio(JACKPOT_SOUND_2).play().catch(function () {}); } catch (e) {}
+
+    document.body.classList.add("screen-shake");
+
+    var cCanvas = document.getElementById("confetti");
+    var cctx = cCanvas.getContext("2d");
+    cCanvas.width = window.innerWidth;
+    cCanvas.height = window.innerHeight;
+
+    var colors = ["#ffd700", "#e11d48", "#22c55e", "#38bdf8", "#a855f7", "#ffffff"];
+    var pieces = Array.from({ length: 140 }, function () {
+      return {
+        x: Math.random() * cCanvas.width,
+        y: Math.random() * -cCanvas.height,
+        w: 7 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        vy: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    });
+
+    var active = true;
+    function renderConfetti() {
+      if (!active) return;
+      cctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      pieces.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate((p.rot * Math.PI) / 180);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      });
+      requestAnimationFrame(renderConfetti);
+    }
+    renderConfetti();
+
+    setTimeout(function () {
+      active = false;
+      document.body.classList.remove("screen-shake");
+      cctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    }, 1500);
+  }
+
+  function drawWheel() {
+    ctx.clearRect(0, 0, 480, 480);
+
+    // Outer Gold Rim
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 12, 0, 2 * Math.PI);
+    ctx.fillStyle = "#111827";
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#ffd700";
+    ctx.stroke();
+
+    // Draw 9 Slices
+    for (var i = 0; i < numSlices; i++) {
+      var angle = currentAngle + i * arc;
+      ctx.beginPath();
+      ctx.fillStyle = PRIZES[i].color;
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, angle, angle + arc);
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffd700";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + arc / 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "right";
+      ctx.shadowColor = "rgba(0,0,0,0.9)";
+      ctx.shadowBlur = 5;
+      ctx.fillText(PRIZES[i].label, radius - 22, 6);
+      ctx.restore();
+    }
+ // 18 Blinking Holiday Peg Lights (2 per slice)
+    var lightColors = ["#ffd700", "#ff3b30", "#4ade80", "#ffffff"];
+    var totalLights = numSlices * 2;
+    for (var j = 0; j < totalLights; j++) {
+      var pegAngle = currentAngle + j * ((2 * Math.PI) / totalLights);
+      var px = cx + Math.cos(pegAngle) * (radius - 7);
+      var py = cy + Math.sin(pegAngle) * (radius - 7);
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, 2 * Math.PI);
+      ctx.fillStyle = lightColors[(j + (lightBlink ? 1 : 0)) % lightColors.length];
+      ctx.fill();
+    }
+
+    // Center Hub
+    ctx.beginPath();
+    ctx.arc(cx, cy, 40, 0, 2 * Math.PI);
+    ctx.fillStyle = "#991b1b";
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#ffd700";
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 15px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("XMAS", cx, cy + 5);
+  }
+  drawWheel();
+
+  setInterval(function () {
+    lightBlink = !lightBlink;
+    if (!isSpinning) drawWheel();
+  }, 600);
+
+  function checkCooldown() {
+    var lastSpin = localStorage.getItem("zm_last_spin");
+    var btn = document.getElementById("spinBtn");
+    var box = document.getElementById("cooldownBox");
+
+    if (!lastSpin) return false;
+    var remaining = 86400000 - (Date.now() - parseInt(lastSpin, 10));
+    if (remaining <= 0) {
+      box.style.display = "none";
+      if (!isSpinning) btn.disabled = false;
+      return false;
+    }
+
+    btn.disabled = true;
+    box.style.display = "block";
+    var hrs = Math.floor(remaining / 3600000);
+    var mins = Math.floor((remaining % 3600000) / 60000);
+    var secs = Math.floor((remaining % 60000) / 1000);
+    box.innerText = "🎅 Next Christmas spin available in: " + hrs + "h " + mins + "m " + secs + "s";
+
+    var savedCode = localStorage.getItem("zm_last_code");
+    var savedPrize = localStorage.getItem("zm_last_prize");
+    var savedNote = localStorage.getItem("zm_last_note");
+    if (savedCode && savedPrize) {
+      document.getElementById("prizeText").innerText = "🎁 Won: " + savedPrize;
+      document.getElementById("prizeNote").innerText = savedNote || "";
+      document.getElementById("claimCmd").innerText = savedCode;
+      document.getElementById("result").style.display = "block";
+    }
+    return true;
+  }
+  checkCooldown();
+  setInterval(checkCooldown, 1000);
+
+  function pickWeightedPrize() {
+    var total = PRIZES.reduce(function (s, p) { return s + p.weight; }, 0);
+    var r = Math.random() * total;
+    for (var i = 0; i < PRIZES.length; i++) {
+      if (r < PRIZES[i].weight) return i;
+      r -= PRIZES[i].weight;
+    }
+    return 0;
+  }
+
+  function sha256(ascii) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    var maxWord = Math.pow(2, 32);
+    var result = "";
+    var words = [];
+    var asciiBitLength = ascii.length * 8;
+    var hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (var i = 0; i < ascii.length; i++) {
+      var j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
+
+    for (var j = 0; j < words.length; ) {
+      var w = words.slice(j, (j += 16));
+      var oldHash = hash.slice(0);
+      for (var i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[i] +
+          (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (var i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (var i = 0; i < 8; i++) {
+      for (var j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += (b < 16 ? 0 : "") + b.toString(16);
+      }
+    }
+    return result.substring(0, 8).toUpperCase();
+  }
+
+  window.spinWheel = function () {
+    if (isSpinning || checkCooldown()) return;
+
+    if (!rulesCheckbox.checked) {
+      alert("Please read the server rules and check the responsibility agreement box before spinning!");
+      return;
+    }
+
+    var steamInput = document.getElementById("steamid").value.trim().toUpperCase();
+    if (!steamInput || steamInput.length < 5) {
+      alert("Please enter your exact SteamID from the game (type /spin in chat to see it)!");
+      return;
+    }
+
+    playButtonClickSound();
+    localStorage.setItem("zm_saved_steamid", steamInput);
+    isSpinning = true;
+    document.getElementById("spinBtn").disabled = true;
+
+    var winIdx = pickWeightedPrize();
+    var prize = PRIZES[winIdx];
+    var nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+    var raw = steamInput + "|" + prize.id + "|" + nonce + "|" + SECRET_SALT;
+    var sig = sha256(raw);
+    var claimCode = "/claim " + prize.id + "-" + nonce + "-" + sig;
+
+    var targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
+    var totalRotation = (Math.PI * 12) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    var startAngle = currentAngle;
+    var duration = 4800;
+    var startTime = performance.now();
+    var lastPegIndex = -1;
+
+    function animate(now) {
+      var elapsed = now - startTime;
+      var t = Math.min(elapsed / duration, 1);
+      var ease = 1 - Math.pow(1 - t, 3.2);
+      currentAngle = startAngle + totalRotation * ease;
+      drawWheel();
+
+      var pegArc = (2 * Math.PI) / (numSlices * 2);
+      var currentPeg = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / pegArc);
+      if (currentPeg !== lastPegIndex) {
+        lastPegIndex = currentPeg;
+        playWheelTickSound();
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        isSpinning = false;
+        localStorage.setItem("zm_last_spin", Date.now().toString());
+        localStorage.setItem("zm_last_code", claimCode);
+        localStorage.setItem("zm_last_prize", prize.label);
+        localStorage.setItem("zm_last_note", prize.note);
+
+        if (prize.id === 9 || prize.id === 10) {
+          triggerJackpotCelebration();
+        } else if (prize.id >= 3 && prize.id <= 8) {
+          playCustomOrSynth(RARE_SOUND_URL, playWinJingle);
+        } else {
+          playWinJingle();
+        }
+
+        document.getElementById("prizeText").innerText = "🎄 You Won: " + prize.label + "!";
+        document.getElementById("prizeNote").innerText = prize.note;
+        document.getElementById("claimCmd").innerText = claimCode;
+        document.getElementById("result").style.display = "block";
+        checkCooldown();
+      }
+    }
+    requestAnimationFrame(animate);
+  };
+
+  window.copyClaimCode = function () {
+    var codeText = document.getElementById("claimCmd").innerText;
+    navigator.clipboard.writeText(codeText).then(function () {
+      var btn = document.getElementById("copyBtn");
+      btn.innerText = "Copied!";
+      setTimeout(function () { btn.innerText = "Copy"; }, 2000);
+    });
+  };
+var snowCanvas = document.getElementById("snow");
+  var sctx = snowCanvas.getContext("2d");
+  var flakes = [];
+
+  function initSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    flakes = Array.from({ length: 65 }, function () {
+      return {
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.5 + Math.random() * 3,
+        vy: 0.6 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.6
+      };
+    });
+  }
+  initSnow();
+  window.addEventListener("resize", initSnow);
+
+  function animateSnow() {
+    sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    sctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+    sctx.beginPath();
+    flakes.forEach(function (f) {
+      f.x += f.vx;
+      f.y += f.vy;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+      sctx.moveTo(f.x, f.y);
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    });
+    sctx.fill();
+    requestAnimationFrame(animateSnow);
+  }
+  animateSnow();
+});
+</script>
+</body>
+</html>
