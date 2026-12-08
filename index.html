@@ -227,8 +227,7 @@
     max-width: 100%;
   }
 
-  .gt-strip-wrap img,
-  .gt-vertical-card img {
+  .gt-strip-wrap img {
     display: block;
     max-width: 100%;
     height: auto;
@@ -239,7 +238,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+  }
+
+  .gt-vertical-card a {
+    display: block;
+    width: 100%;
+  }
+
+  .gt-vertical-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 215, 0, 0.35);
   }
 
   /* Two-Column Main Layout */
@@ -920,7 +932,7 @@
   <!-- LEFT SIDE: Complete Server Guide & Rules -->
   <div class="card info-card">
 
-        <!-- Welcome Section -->
+    <!-- Welcome Section -->
     <div class="welcome-banner">
       <h2 class="welcome-title">Welcome to the Official ZMBio WebPage</h2>
       <p class="info-text">
@@ -1241,7 +1253,7 @@
     <div class="card gt-vertical-card">
       <h3 class="vip-title">📊 Live Server Stats &amp; Top Players</h3>
       <a href="https://www.gametracker.com/server_info/142.132.203.47:19774/" target="_blank" rel="noopener">
-        <img src="https://cache.gametracker.com/server_info/142.132.203.47:19774/b_160_400_0_ffff00_ffffff_000000_0000ff_1_1_1.png" border="0" width="160" height="436" alt="ZMBio GameTracker Stats" />
+        <img src="https://cache.gametracker.com/server_info/142.132.203.47:19774/b_560_95_1.png" border="0" width="560" height="95" alt="ZMBio GameTracker Stats" />
       </a>
     </div>
   </div>
@@ -1363,6 +1375,7 @@ window.addEventListener("DOMContentLoaded", function () {
       } catch (e) {}
     });
   }
+
   function playWinJingle() {
     playCustomOrSynth(WIN_SOUND_URL, function () {
       try {
@@ -1389,7 +1402,7 @@ window.addEventListener("DOMContentLoaded", function () {
       } catch (e) {}
     });
   }
-function triggerJackpotCelebration() {
+  function triggerJackpotCelebration() {
     try { new Audio(JACKPOT_SOUND_1).play().catch(function () {}); } catch (e) {}
     try { new Audio(JACKPOT_SOUND_2).play().catch(function () {}); } catch (e) {}
 
