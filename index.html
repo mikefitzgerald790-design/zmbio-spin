@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZM Biohazard — Christmas Reward Wheel</title>
+<title>ZM Biohazard — Official WebPage &amp; Christmas Reward Wheel</title>
 <style>
   :root {
     --card-bg: rgba(12, 20, 32, 0.90);
@@ -24,7 +24,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 0 45px;
+    padding: 0 0 50px;
     overflow-x: hidden;
     position: relative;
   }
@@ -33,7 +33,7 @@
   .hero-banner {
     position: relative;
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     overflow: hidden;
     z-index: 2;
     background: #050811;
@@ -48,7 +48,6 @@
     object-position: center;
   }
 
-  /* Soft bottom gradient fade into the divider */
   .hero-banner::after {
     content: "";
     position: absolute;
@@ -65,13 +64,13 @@
     position: relative;
     z-index: 3;
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
     padding: 10px 16px;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     background: linear-gradient(90deg, rgba(153, 27, 27, 0.25), rgba(20, 83, 45, 0.35), rgba(153, 27, 27, 0.25));
     border-top: 2px solid var(--xmas-gold);
     border-bottom: 2px solid var(--xmas-gold);
@@ -101,15 +100,44 @@
     filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.65));
   }
 
-  .content-wrap {
+  /* Two-Column Main Layout */
+  .main-grid {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 440px;
-    padding: 0 14px;
+    max-width: 1180px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1.3fr 430px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .main-grid {
+      grid-template-columns: 1fr;
+      max-width: 580px;
+    }
+  }
+
+  .wheel-col {
     display: flex;
     flex-direction: column;
     align-items: center;
+    position: sticky;
+    top: 18px;
+    gap: 20px;
+  }
+
+  @media (max-width: 960px) {
+    .wheel-col {
+      position: static;
+    }
+  }
+
+  .wheel-header {
+    text-align: center;
+    width: 100%;
   }
 
   .badge {
@@ -124,6 +152,7 @@
     border-radius: 999px;
     margin-bottom: 8px;
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    display: inline-block;
   }
 
   h1 {
@@ -141,7 +170,7 @@
   p.sub {
     color: #cbd5e1;
     font-size: 14px;
-    margin: 6px 0 18px;
+    margin: 6px 0 0;
     text-align: center;
   }
 
@@ -151,8 +180,201 @@
     backdrop-filter: blur(12px);
     border: 2px solid rgba(255, 215, 0, 0.35);
     border-radius: 22px;
-    padding: 24px 20px;
+    padding: 24px 22px;
     box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8), 0 0 35px rgba(225, 29, 72, 0.18);
+  }
+
+  /* Side Info & Rules Styling */
+  .info-card {
+    text-align: left;
+  }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(22, 163, 74, 0.16));
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+
+  .welcome-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--xmas-gold);
+    letter-spacing: 0.3px;
+  }
+
+  .info-section {
+    margin-bottom: 26px;
+  }
+
+  .info-section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+  }
+
+  .info-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #cbd5e1;
+    margin: 0 0 10px;
+  }
+
+  .info-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .team-red {
+    color: #fb7185;
+    font-weight: 700;
+  }
+
+  .team-blue {
+    color: #7dd3fc;
+    font-weight: 700;
+  }
+
+  .highlight-gold {
+    color: var(--xmas-gold);
+    font-weight: 700;
+  }
+
+  code {
+    background: rgba(5, 8, 17, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+    color: var(--xmas-gold);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 13px;
+  }
+
+  /* Lurker Ability Sub-List */
+  .ability-list {
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    background: rgba(6, 11, 22, 0.65);
+    border-left: 3px solid var(--ice-blue);
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ability-item {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+  }
+
+  .ability-item strong {
+    color: var(--ice-blue);
+  }
+
+  /* Bullet Lists for Content / VIP / Admin */
+  .styled-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .styled-list li {
+    position: relative;
+    padding: 9px 12px 9px 28px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .styled-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 10px;
+    top: 9px;
+    color: var(--xmas-gold);
+    font-size: 12px;
+  }
+
+  .styled-list li a {
+    color: var(--xmas-gold);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Rule Cards */
+  .rule-block {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--xmas-red);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .rule-block:nth-child(even) {
+    border-left-color: var(--xmas-green);
+  }
+
+  .rule-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .rule-heading {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 6px;
+  }
+
+  .rule-body {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin: 0;
+  }
+
+  .sub-rule {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(6, 11, 22, 0.65);
+    border-left: 3px solid var(--xmas-gold);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .sub-rule-heading {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin: 0 0 4px;
+  }
+
+  .sub-rule-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    margin: 0;
+  }
+
+  /* Wheel Card Styling */
+  .wheel-card {
     text-align: center;
   }
 
@@ -171,7 +393,7 @@
     letter-spacing: 0.8px;
   }
 
-  input {
+  input[type="text"] {
     width: 100%;
     padding: 12px 14px;
     border-radius: 10px;
@@ -184,7 +406,7 @@
     transition: border-color 0.2s, box-shadow 0.2s;
   }
 
-  input:focus {
+  input[type="text"]:focus {
     outline: none;
     border-color: var(--xmas-gold);
     box-shadow: 0 0 14px rgba(255, 215, 0, 0.3);
@@ -192,9 +414,10 @@
 
   .wheel-stage {
     position: relative;
-    width: 310px;
-    height: 310px;
-    margin: 12px auto 20px;
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 1 / 1;
+    margin: 12px auto 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -219,6 +442,47 @@
     height: 100%;
     border-radius: 50%;
     box-shadow: 0 0 30px rgba(255, 215, 0, 0.25), inset 0 0 15px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Rules Agreement Checkbox Box */
+  .agreement-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    background: rgba(225, 29, 72, 0.12);
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .agreement-box.agreed {
+    background: rgba(22, 163, 74, 0.16);
+    border-color: rgba(74, 222, 128, 0.55);
+    cursor: default;
+  }
+
+  .agreement-box input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .agreement-box.agreed input[type="checkbox"] {
+    cursor: not-allowed;
+  }
+
+  .agreement-text {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #f1f5f9;
+    user-select: none;
   }
 
   .spin-btn {
@@ -350,16 +614,52 @@
     flex-shrink: 0;
   }
 
-  .footer-promo {
-    margin-top: 18px;
-    font-size: 13px;
-    color: #cbd5e1;
+  /* VIP & Contact Card on Right Side */
+  .vip-card {
+    text-align: center;
+    border-color: rgba(125, 211, 252, 0.45);
   }
 
-  .footer-promo a {
+  .vip-title {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 900;
     color: var(--xmas-gold);
-    font-weight: 700;
+  }
+
+  .vip-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0 0 14px;
+  }
+
+  .tg-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border: 1px solid rgba(125, 211, 252, 0.6);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
     text-decoration: none;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .tg-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(125, 211, 252, 0.4);
+  }
+
+  .paypal-soon {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #94a3b8;
   }
 
   canvas#snow {
@@ -388,378 +688,700 @@
   <div class="divider-line"></div>
 </div>
 
-<!-- Main Wheel Section -->
-<div class="content-wrap">
-  <div class="badge">🎅 Holiday Reward Event 🎅</div>
-  <h1>Christmas Spin Wheel</h1>
-  <p class="sub">Spin once every 24 hours for Ammo Packs, Flares &amp; Evo Ranks!</p>
+<!-- Main Two-Column Content -->
+<div class="main-grid">
 
-  <div class="card">
-    <div class="input-group">
-      <label for="steamid">Your In-Game SteamID (Type /spin in chat)</label>
-      <input type="text" id="steamid" placeholder="STEAM_0:1:12345678" autocomplete="off" />
+  <!-- LEFT SIDE: Complete Server Guide & Rules -->
+  <div class="card info-card">
+
+    <!-- Welcome Section -->
+    <div class="welcome-banner">
+      <h2 class="welcome-title">Welcome to the Official ZMBio WebPage</h2>
+      <p class="info-text">
+        This is a webpage specifically designed for the CS 1.6 (Counter-Strike 1.6) server <strong>ZMBio</strong>, or <strong>[ZM] Zombie Mode // Biohazard</strong>.
+      </p>
+      <p class="info-text">
+        You will be revolving around this webpage for spins, prizes, rules and information regarding the server; anything outside of this webpage or not from the owner may be false information and it is highly advised that you do not trust them without confirmation as prior said, from the owner or from this webpage. Anything revolving this and the server is subject to change in the future.
+      </p>
     </div>
 
-    <div class="wheel-stage">
-      <div class="pointer"></div>
-      <canvas id="wheel" width="400" height="400"></canvas>
+    <!-- Information Regarding the Server -->
+    <div class="info-section">
+      <h2 class="section-title">☣️ Information Regarding the Server</h2>
+      <p class="info-text">
+        This server is a custom-made server, coded into certain customized places and put into work—this is a short breakdown of what the server includes.
+      </p>
+      <p class="info-text">
+        Zombie classes are classes from which the player has to earn levels to reach certain classes; the current zombie models are subject to change and any suggestion will be appreciated to be added into the server, that is, if the majority also wants that specific zombie and with that specific advantage.
+      </p>
+      <p class="info-text">
+        To reach the specific zombie classes during the edit in which I'm making this, you must level up by playing, killing zombies and infecting humans. There are zombie models to reach with a <span class="highlight-gold">VIP privilege</span>, though you still need a high level to unlock it, meaning you have to play for it.
+      </p>
     </div>
 
-    <button id="spinBtn" class="spin-btn" onclick="spinWheel()">🎁 Spin The Wheel 🎁</button>
-    <div id="cooldownBox" class="cooldown-box"></div>
+    <!-- Server Economy -->
+    <div class="info-section">
+      <h2 class="section-title">💰 Server Economy</h2>
+      <p class="info-text">
+        This server uses (currently and is subject to change) only one economic currency, that is <span class="highlight-gold">AP</span>. With AP you can buy everything on the server—well, except permanent VIP or other administrative privileges. We also have a built-in <code>/donate</code> command, which can be used to donate to certain players (like friends), though there's a limit and the rules of donating apply.
+      </p>
+      <p class="info-text">
+        We have a <strong>Custom Shop by OciXCrom</strong>, designed by the server Owner and made into a certain way to adapt with the server. People can use their AP by clicking <code>M, 2</code> to open the shop and buy specific items to help them survive (the items and costs are subject to change). Some items have special advantages to survive in specific places; some people are aware and some aren't—I will not disclose it, you have to find out yourself (wink).
+      </p>
+      <p class="info-text">
+        <strong>Zombie Extra Items</strong> help specific zombies (the Buyers) to survive and attack humans more aggressively, whether it's <em>Zombie Madness</em> and immunity, reduced damage from shields, or a cheat code (<em>Infection Bomb</em>, that can be bypassed (wink)) to infect humans. These of course are subject to change and players are allowed to hand ideas out for the server to earn compensation or a specific helper privilege with an admin flag.
+      </p>
+    </div>
 
-    <div id="result">
-      <div class="prize-won" id="prizeText"></div>
-      <div class="claim-hint">Paste this command into CS 1.6 chat to claim:</div>
-      <div class="code-row">
-        <div class="code-box" id="claimCmd"></div>
-        <button class="copy-btn" id="copyBtn" onclick="copyClaimCode()">Copy</button>
+<!-- Custom Special Gamemode -->
+    <div class="info-section">
+      <h2 class="section-title">👁️ Custom Special Gamemode</h2>
+      <p class="info-text">
+        The special parts about the server are the <strong>Evolutions</strong> (currently under development but are active) and the <strong>Lurker Gamemode</strong> (subject to change).
+      </p>
+      <p class="info-text">
+        <strong>Evolutions</strong> are specific upgrade parts humans/zombies can buy to improve their survivability, have extra speed, gravity and transparency (visibility/invisibility) and extra damage increase alongside the armor increase. For zombies there are also special evolution parts (in which more are being added) such as the <strong>Second Wind Evolution</strong>, which allows zombies to retrieve their life back if they die, though there's a probability this could happen.
+      </p>
+      <p class="info-text">
+        The <strong>Lurker Gamemode</strong> is a specially designed gamemode by <span class="highlight-gold">75AP</span>, that involves a stalker at high speed and low gravity, with low HP and an instant killing ability (subject to change). The Lurker has an ability to:
+      </p>
+      <div class="ability-list">
+        <div class="ability-item">
+          <strong>a)</strong> Stay still and be completely invisible to any person in sight, though there's a wind noise to indicate the human where the Lurker is; alongside that, the humans have a heavier heartbeat when they get closer to the Lurker.
+        </div>
+        <div class="ability-item">
+          <strong>b)</strong> Hold <code>E</code> while jumping on a wall to stick to the wall, though this is still currently under development but is active with some bugs.
+        </div>
+        <div class="ability-item">
+          <strong>c)</strong> <strong>The Screaming Ability:</strong> The Lurker can hold <code>L</code> to scream near humans, causing both individuals to have their screen shaken in red. Upon screaming the Lurker gains HP, and if the human is near the Lurker while the Lurker is screaming, they will be damaged a certain amount of HP.
+        </div>
       </div>
     </div>
 
-    <div class="prizes-legend">
-      <div class="legend-item"><span class="dot" style="background:#dc2626;"></span>+25 Ammo Packs</div>
-      <div class="legend-item"><span class="dot" style="background:#15803d;"></span>+50 Ammo Packs</div>
-      <div class="legend-item"><span class="dot" style="background:#b91c1c;"></span>Free Custom Flare</div>
-      <div class="legend-item"><span class="dot" style="background:#047857;"></span>+100 Ammo Packs</div>
-      <div class="legend-item"><span class="dot" style="background:#991b1b;"></span>+1 Free /evo Rank</div>
-      <div class="legend-item"><span class="dot" style="background:#eab308;"></span>JACKPOT: +250 AP</div>
+    <!-- FastDL -->
+    <div class="info-section">
+      <h2 class="section-title">⚡ This Server Uses FastDL</h2>
+      <p class="info-text">
+        <strong>FastDL</strong> is a server advantage to download heavy files from a 3rd party website and not having to sit waiting at the CS 1.6 client to install them with CS 1.6's slow downloading system. This means that you will be in the server in a shorter time interval, depending on the weight and the changes the server has made containing heavy files. This is at your advantage—instead of waiting, you'll be in the server way faster than waiting for an hour or half.
+      </p>
     </div>
 
-    <div class="footer-promo">
-      Want VIP perks, Banana/VIP skins &amp; +35% AP? <a href="https://t.me" target="_blank">t.me/T75AP</a>
+    <!-- Content of Server -->
+    <div class="info-section">
+      <h2 class="section-title">📦 Content of Server</h2>
+      <ul class="styled-list">
+        <li><strong>Free VIP for newcomers</strong> (you must contact owner upon joining).</li>
+        <li><strong>Potential Knife Menu</strong> if players suggest.</li>
+        <li><strong>Looking for Server Moderators and Helpers.</strong></li>
+        <li><strong>Boost = Free VIP</strong> for one month.</li>
+        <li>This server uses <strong>only one currency</strong> (AP / AmmoPacks).</li>
+        <li><strong>Custom made zombie classes</strong> that support: levels, perks, privileges.</li>
+      </ul>
     </div>
+
+    <!-- How to Obtain VIP -->
+    <div class="info-section">
+      <h2 class="section-title">👑 In What Ways Can One Obtain VIP?</h2>
+      <ul class="styled-list">
+        <li>Players can be awarded VIP via <strong>activity, experience and overall behavior</strong>.</li>
+        <li>Players can be awarded <strong>FULL VIP via paying $2.99 a month</strong>.</li>
+        <li>Players can be awarded VIP via <strong>different plugin suggestions</strong> and offering help and recommendations if accepted by the owner.</li>
+        <li>Players can be awarded partial VIP via <strong>server boosting</strong>, depending on how many boosts (x amount of boosts for y amount of VIP flags).</li>
+        <li>Want to obtain VIP right now? Contact <a href="https://t.me" target="_blank">t.me/T75AP</a> instantly.</li>
+      </ul>
+    </div>
+
+    <!-- How to Obtain ADMIN -->
+    <div class="info-section">
+      <h2 class="section-title">🛡️ In What Ways Can One Obtain ADMIN?</h2>
+      <ul class="styled-list">
+        <li>Players can obtain <strong>trial ADMIN</strong> if applications are sent to the Moderator or the Owner <em>(applications currently unavailable)</em>.</li>
+        <li>Players can obtain <strong>limited ADMIN</strong> if they spend a considerable amount of time online in the server (approx. 200h — alongside with palatable amount of kills).</li>
+        <li>Players can obtain ADMIN if they offer for <strong>administrative help to modify buggy server behavior</strong>.</li>
+        <li>Players can obtain ADMIN if they are already a <strong>server owner that is popularized</strong> (usually comes with a special prefix rather than admin flags).</li>
+        <li><strong>Players cannot pay to become an ADMIN.</strong></li>
+        <li>Boosting will not affect your admin palatability.</li>
+      </ul>
+    </div>
+
+    <!-- What is ZMBio -->
+    <div class="info-section">
+      <h2 class="section-title">🧟 What is ZMBio // [ZM] Zombie Mode // Biohazard?</h2>
+      <p class="info-text">
+        ZMBio or <strong>[ZM] Zombie Mode // Biohazard</strong> is a Counter-Strike 1.6 server run by <span class="highlight-gold">75AP</span>. It is a <strong>ZP4.3</strong> server, an apocalyptic mode designed as Zombies VS Humans.
+      </p>
+      <p class="info-text">
+        Zombies are usually assigned as <span class="team-red">Terrorists (the Red Team)</span> and Humans/Survivors are characterised with the <span class="team-blue">Counter-Terrorism team (the Blue Team)</span>. I've made this webpage specifically for the spin wheel; the Discord server for which I will be running officially has not been yet made, so I will leave the server rules here and other certain violations in which I will hold the player responsible for, regardless if it's: bug abuse (server or web), self-promotion, harmful intent against any of my software/server, etc.
+      </p>
+      <p class="info-text">
+        Anyone who will be seen in violation of certain rules or even attempting to find loopholes and excuse themselves, they will still be held responsible for the opportunity cost. The rules are as they are listed below:
+      </p>
+    </div>
+
+    <!-- Server Rules -->
+    <div class="info-section">
+      <h2 class="section-title">📜 What are the rules of this server?</h2>
+
+      <!-- Rule 1 -->
+      <div class="rule-block">
+        <div class="rule-heading">1. You must not self-promote or promote at all</div>
+        <p class="rule-body">
+          I have built in a special plugin that detects and permanently bans those whose purpose is solely promoting either their server or a different platform. Please abstain from breaking this rule because there will be no admins to ban you, there will be plugins and their bans are permanent and they're SteamID bans or AddIp bans, which means the plugin writes down the IP of the violator if only they'd meet the criteria. The criteria is as follows: your messages must not contain domain names (e.g: <code>.com</code>, <code>.net</code>, <code>connect (ip)..</code>) and if you've been banned accidentally because of the plugin, please advise the owner of the server to lift the ban; you can also appeal for a ban lift if you've violated this rule.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">1.a. You must not self-promote IP Addresses of certain servers, though you can mention them</div>
+          <p class="sub-rule-body">
+            The plugin also detects <code>(connect to server)</code> parameters and writes your IP to ban. If you somehow find a loophole to bypass the plugin, any admin online is obligated to permanently ban you for violating the rules of the server and acting with harmful intent.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 2 -->
+      <div class="rule-block">
+        <div class="rule-heading">2. You can tease, but there must not be extreme toxicity</div>
+        <p class="rule-body">
+          Teasing and humbling certain players is allowed, slight toxicity can be tolerated, but if your toxicity makes another certain person feel a certain terrible way, you will meet the consequences of breaking this rule. The consequences of this rule vary from the level of intensity, level of toxicity and the victim's state after it. Yes, permanent bans are possible too, so there will be no loopholes here, you're gone by your SteamID. Meeting the criteria of a ban should also break the other rules that are as following below; the more intensive your toxicity is, the heavier the consequences are.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">2.a. You must be polite to newcomers, if you're a veteran</div>
+          <p class="sub-rule-body">
+            New players are the light of the server; they can invite friends or other certain people on the server so you together can play and have fun. If you intentionally act toxic as a part of this community, I assure you we have nothing to do with you, and an admin in sight is permitted to mute you for a certain interval.
+          </p>
+        </div>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">2.b. You must not use grotesque language or disgusting jokes</div>
+          <p class="sub-rule-body">
+            Any language that involves jokes of sexual harassment, the liking of children and other factors, will instantly get you muted for a certain interval. If you continue, you may be spared with a temporary ban, and after you have a certain amount of warnings, you get banned by your SteamID. We will not be tolerating real-world disgusting issues being treated as jokes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 3 -->
+      <div class="rule-block">
+        <div class="rule-heading">3. Keep political protests out of this server</div>
+        <p class="rule-body">
+          Please, do not bring any real-world issues into this server; this is not a server to make people aware of certain things, this is a game to play, not a protesting environment. And when I say political protests, I mean don't be annoying with your political opinions and promote them condescendingly over someone else's opinion. You're allowed to talk about politics in this server, but not protest them for awareness. Violating this rule will meet you with a warning before a mute.
+        </p>
+      </div>
+
+      <!-- Rule 4 -->
+      <div class="rule-block">
+        <div class="rule-heading">4. Do not abuse server bugs if the owner had forgotten to debug</div>
+        <p class="rule-body">
+          If you somehow find a bug and use it for a disadvantage against other players, you will be seen and you will meet the consequences for this certain rule. The punishment also varies from the intensity of the abuse of the bug. If you abuse an AP glitch that gives you infinite AP, you will be noticed and asked for your AP, your playtime will be inspected and you will have your AP removed by a certain AP. Please advise the server administrators or the owner of a bug you find; it is not fair for anyone to abuse bugs against other people's advantages. I have added other AP rewarding plugins nonetheless for this reason.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">4.a. Do not hack or use certain hack clients and programs on this server</div>
+          <p class="sub-rule-body">
+            You will be instantly banned in doing so, you will not be able to appeal, and your IP, SteamID and nick will all meet a permanent ban. Bugs are annoying enough for me to deal with people's hacks.
+          </p>
+        </div>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">4.b. Do not leave bugs unwanted to solve</div>
+          <p class="sub-rule-body">
+            If you notice any bug that causes something to glitch in the server, advise the owner; in doing this you might receive a compensation for your help. This is stated in the server advertisements. This rule mainly tells players to be fair, and use their skill to play, not 3rd party hacks or abusing bugs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 5 -->
+      <div class="rule-block">
+        <div class="rule-heading">5. Do not farm with Alts or other clients</div>
+        <p class="rule-body">
+          Farming is not the purpose of the server; you must not use any alt or client to solve math equations and/or stay inactive as you kill them and farm AP off from them. If you're seen by an admin, you will be IP banned and/or your AP will be reversed into negatives, blocking you from ever buying from the shop ever again. Appealing for this certain consequence is hard because you must logically ask yourself, "How will the admins trust me again?" The answer is, I don't know, the admins do.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">5.a. Farming from friends, if they allow it is okay, but there's a limit</div>
+          <p class="sub-rule-body">
+            If you need a certain amount of AP to buy an evolution, you can ask your friend and if they volunteer, they can farm. But you must not turn this into an environment of people farming AP; you and your friend will be met with negative quantities of AP, or even a temporary ban.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rule 6 -->
+      <div class="rule-block">
+        <div class="rule-heading">6. The rules apply to everyone, and I mean everyone</div>
+        <p class="rule-body">
+          Don't worry, if you think that these rules only apply to you, they also apply to me, and the administrators—nobody gets a free pass to be a douchebag or use gamebreaking bugs. If you see an admin behave in a disgusting way, or not follow certain rules, you must advise the Owner of this behavior so their administration perks can be revoked. The procedure afterwards is an Admin Privilege Revoke procedure, where the admin has to appeal and issue an apology before getting a chance to have their perks again.
+        </p>
+        <div class="sub-rule">
+          <div class="sub-rule-heading">6.a. Certain players will be more special because of their veteran status, they're also not free from responsibility</div>
+          <p class="sub-rule-body">
+            This is not a friends-only server for me to be biased when there's disgusting behavior going on. Players such as veterans, VIPs or supporters will not be free from bans if they've violated the server rules under a certain criteria. Now this is worthy of mention: <strong>If you've bought VIP privileges, you haven't bought a pass from the rules.</strong> I will not be responsible for your unhappiness with your payment after violating the rules. The server contains a link for everyone to see these rules; if you walk past them and buy VIP just to act like a terrible client, your perks will be removed and the rules will completely apply to you and you must take responsibility.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
   </div>
+
+  <!-- RIGHT SIDE: Spin Wheel & VIP Contact Card -->
+  <div class="wheel-col">
+
+    <div class="wheel-header">
+      <div class="badge">🎅 Holiday Reward Event 🎅</div>
+      <h1>Christmas Spin Wheel</h1>
+      <p class="sub">Spin once every 24 hours for Ammo Packs, Flares &amp; Evo Ranks!</p>
+    </div>
+
+    <div class="card wheel-card">
+      <div class="input-group">
+        <label for="steamid">Your In-Game SteamID (Type /spin in chat)</label>
+        <input type="text" id="steamid" placeholder="STEAM_0:1:12345678" autocomplete="off" />
+      </div>
+
+      <div class="wheel-stage">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="400" height="400"></canvas>
+      </div>
+
+      <!-- Mandatory Rules Agreement Checkbox (Locks once checked & saves) -->
+      <label class="agreement-box" id="agreementBox" for="rulesAgree">
+        <input type="checkbox" id="rulesAgree" />
+        <span class="agreement-text">
+          <strong>I claim all responsibility if i violate any server rules, i have read the rules thoroughly.</strong>
+        </span>
+      </label>
+
+      <button id="spinBtn" class="spin-btn" onclick="spinWheel()">🎁 Spin The Wheel 🎁</button>
+      <div id="cooldownBox" class="cooldown-box"></div>
+
+      <div id="result">
+        <div class="prize-won" id="prizeText"></div>
+        <div class="claim-hint">Paste this command into CS 1.6 chat to claim:</div>
+        <div class="code-row">
+          <div class="code-box" id="claimCmd"></div>
+          <button class="copy-btn" id="copyBtn" onclick="copyClaimCode()">Copy</button>
+        </div>
+      </div>
+
+      <div class="prizes-legend">
+        <div class="legend-item"><span class="dot" style="background:#dc2626;"></span>+25 Ammo Packs</div>
+        <div class="legend-item"><span class="dot" style="background:#15803d;"></span>+50 Ammo Packs</div>
+        <div class="legend-item"><span class="dot" style="background:#b91c1c;"></span>Free Custom Flare</div>
+        <div class="legend-item"><span class="dot" style="background:#047857;"></span>+100 Ammo Packs</div>
+        <div class="legend-item"><span class="dot" style="background:#991b1b;"></span>+1 Free /evo Rank</div>
+        <div class="legend-item"><span class="dot" style="background:#eab308;"></span>JACKPOT: +250 AP</div>
+      </div>
+    </div>
+
+    <!-- VIP & Owner Contact Card -->
+    <div class="card vip-card">
+      <h3 class="vip-title">👑 Get Full VIP ($2.99 / Month)</h3>
+      <p class="vip-desc">
+        Unlock exclusive VIP zombie models, Banana/VIP skins, +35% Ammo Packs, and special perks! Contact <strong>75AP</strong> on Telegram with your SteamID to activate:
+      </p>
+      <a class="tg-btn" href="https://t.me" target="_blank">✈️ Message Owner on Telegram (t.me/T75AP)</a>
+      <div class="paypal-soon">💳 Direct PayPal checkout ($2.99/mo) coming soon.</div>
+    </div>
+
+  </div>
+
 </div>
 
 <script>
-// Optional custom sound URLs (leave "" to use the built-in click, wheel tick & Jingle Bells sounds)
-const CLICK_SOUND_URL  = ""; // e.g., "click.mp3" when pressing Spin
-const TICK_SOUND_URL   = ""; // e.g., "tick.mp3" every time the wheel passes a peg
-const WIN_SOUND_URL    = ""; // e.g., "win.mp3" when the wheel stops on a prize
+window.addEventListener("DOMContentLoaded", function () {
+  const CLICK_SOUND_URL = "";
+  const TICK_SOUND_URL  = "";
+  const WIN_SOUND_URL   = "";
 
-// MUST MATCH SECRET_SALT IN YOUR AMXX PLUGIN!
-const SECRET_SALT = "ZMBIO_75AP_SECRET_991";
+  const SECRET_SALT = "ZMBIO_75AP_SECRET_991";
 
-const PRIZES = [
-  { id: 1, label: "+25 AP",        color: "#dc2626", weight: 35 },
-  { id: 2, label: "+50 AP",        color: "#15803d", weight: 25 },
-  { id: 3, label: "Free Flare",    color: "#b91c1c", weight: 18 },
-  { id: 4, label: "+100 AP",       color: "#047857", weight: 12 },
-  { id: 5, label: "+1 Evo Rank",   color: "#991b1b", weight: 7  },
-  { id: 6, label: "JACKPOT 250AP", color: "#ca8a04", weight: 3  }
-];
+  const PRIZES = [
+    { id: 1, label: "+25 AP",        color: "#dc2626", weight: 35 },
+    { id: 2, label: "+50 AP",        color: "#15803d", weight: 25 },
+    { id: 3, label: "Free Flare",    color: "#b91c1c", weight: 18 },
+    { id: 4, label: "+100 AP",       color: "#047857", weight: 12 },
+    { id: 5, label: "+1 Evo Rank",   color: "#991b1b", weight: 7  },
+    { id: 6, label: "JACKPOT 250AP", color: "#ca8a04", weight: 3  }
+  ];
 
-const canvas = document.getElementById("wheel");
-const ctx = canvas.getContext("2d");
-const cx = 200, cy = 200, radius = 186;
-const arc = (2 * Math.PI) / PRIZES.length;
-let currentAngle = 0;
-let isSpinning = false;
-let lightBlink = false;
+  // Permanent Rules Agreement Checkbox Logic
+  const rulesCheckbox = document.getElementById("rulesAgree");
+  const agreementBox = document.getElementById("agreementBox");
 
-const savedSteam = localStorage.getItem("zm_saved_steamid");
-if (savedSteam) document.getElementById("steamid").value = savedSteam;
-
-let audioCtx = null;
-function ensureAudioCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-}
-
-function playCustomOrSynth(url, fallbackFn) {
-  if (url) {
-    try {
-      const snd = new Audio(url);
-      snd.play().catch(() => fallbackFn());
-      return;
-    } catch (e) {}
+  function lockAgreement() {
+    rulesCheckbox.checked = true;
+    rulesCheckbox.disabled = true;
+    agreementBox.classList.add("agreed");
+    localStorage.setItem("zmbio_rules_agreed", "true");
   }
-  fallbackFn();
-}
 
-function playButtonClickSound() {
-  playCustomOrSynth(CLICK_SOUND_URL, () => {
-    try {
-      ensureAudioCtx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(520, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.095);
-    } catch (e) {}
+  if (localStorage.getItem("zmbio_rules_agreed") === "true") {
+    lockAgreement();
+  }
+
+  rulesCheckbox.addEventListener("change", function () {
+    if (this.checked) {
+      lockAgreement();
+    }
   });
-}
+  const canvas = document.getElementById("wheel");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const cx = 200, cy = 200, radius = 186;
+  const arc = (2 * Math.PI) / PRIZES.length;
+  let currentAngle = 0;
+  let isSpinning = false;
+  let lightBlink = false;
+
+  const savedSteam = localStorage.getItem("zm_saved_steamid");
+  if (savedSteam) document.getElementById("steamid").value = savedSteam;
+
+  let audioCtx = null;
+  function ensureAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function playCustomOrSynth(url, fallbackFn) {
+    if (url) {
+      try {
+        const snd = new Audio(url);
+        snd.play().catch(() => fallbackFn());
+        return;
+      } catch (e) {}
+    }
+    fallbackFn();
+  }
+
+  function playButtonClickSound() {
+    playCustomOrSynth(CLICK_SOUND_URL, () => {
+      try {
+        ensureAudioCtx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.095);
+      } catch (e) {}
+    });
+  }
 
 function playWheelTickSound() {
-  playCustomOrSynth(TICK_SOUND_URL, () => {
-    try {
-      ensureAudioCtx();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(780, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.035);
-      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.04);
-    } catch (e) {}
-  });
-}
-
-function playWinJingle() {
-  playCustomOrSynth(WIN_SOUND_URL, () => {
-    try {
-      ensureAudioCtx();
-      const melody = [
-        [659.25, 0.00, 0.14], [659.25, 0.16, 0.14], [659.25, 0.32, 0.28],
-        [659.25, 0.64, 0.14], [659.25, 0.80, 0.14], [659.25, 0.96, 0.28],
-        [659.25, 1.28, 0.14], [783.99, 1.44, 0.14], [523.25, 1.60, 0.18], [587.33, 1.80, 0.14], [659.25, 1.96, 0.45]
-      ];
-      melody.forEach(([freq, delay, dur]) => {
+    playCustomOrSynth(TICK_SOUND_URL, () => {
+      try {
+        ensureAudioCtx();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = "triangle";
-        const t = audioCtx.currentTime + delay;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.16, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.frequency.setValueAtTime(780, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(260, audioCtx.currentTime + 0.035);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.035);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
-      });
-    } catch (e) {}
-  });
-}
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
+    });
+  }
 
-function drawWheel() {
-  ctx.clearRect(0, 0, 400, 400);
+  function playWinJingle() {
+    playCustomOrSynth(WIN_SOUND_URL, () => {
+      try {
+        ensureAudioCtx();
+        const melody = [
+          [659.25, 0.00, 0.14], [659.25, 0.16, 0.14], [659.25, 0.32, 0.28],
+          [659.25, 0.64, 0.14], [659.25, 0.80, 0.14], [659.25, 0.96, 0.28],
+          [659.25, 1.28, 0.14], [783.99, 1.44, 0.14], [523.25, 1.60, 0.18], [587.33, 1.80, 0.14], [659.25, 1.96, 0.45]
+        ];
+        melody.forEach(([freq, delay, dur]) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          const t = audioCtx.currentTime + delay;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        });
+      } catch (e) {}
+    });
+  }
 
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius + 11, 0, 2 * Math.PI);
-  ctx.fillStyle = "#111827";
-  ctx.fill();
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = "#ffd700";
-  ctx.stroke();
+  function drawWheel() {
+    ctx.clearRect(0, 0, 400, 400);
 
-  for (let i = 0; i < PRIZES.length; i++) {
-    const angle = currentAngle + i * arc;
     ctx.beginPath();
-    ctx.fillStyle = PRIZES[i].color;
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, radius, angle, angle + arc);
+    ctx.arc(cx, cy, radius + 11, 0, 2 * Math.PI);
+    ctx.fillStyle = "#111827";
     ctx.fill();
-
+    ctx.lineWidth = 5;
     ctx.strokeStyle = "#ffd700";
-    ctx.lineWidth = 2;
     ctx.stroke();
 
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(angle + arc / 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
-    ctx.textAlign = "right";
-    ctx.shadowColor = "rgba(0,0,0,0.85)";
-    ctx.shadowBlur = 4;
-    ctx.fillText(PRIZES[i].label, radius - 22, 6);
-    ctx.restore();
-  }
+    for (let i = 0; i < PRIZES.length; i++) {
+      const angle = currentAngle + i * arc;
+      ctx.beginPath();
+      ctx.fillStyle = PRIZES[i].color;
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, radius, angle, angle + arc);
+      ctx.fill();
 
-  const lightColors = ["#ffd700", "#ff3b30", "#4ade80", "#ffffff"];
-  for (let i = 0; i < 12; i++) {
-    const pegAngle = currentAngle + i * (Math.PI / 6);
-    const px = cx + Math.cos(pegAngle) * (radius - 6);
-    const py = cy + Math.sin(pegAngle) * (radius - 6);
+      ctx.strokeStyle = "#ffd700";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle + arc / 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "right";
+      ctx.shadowColor = "rgba(0,0,0,0.85)";
+      ctx.shadowBlur = 4;
+      ctx.fillText(PRIZES[i].label, radius - 22, 6);
+      ctx.restore();
+    }
+
+    const lightColors = ["#ffd700", "#ff3b30", "#4ade80", "#ffffff"];
+    for (let i = 0; i < 12; i++) {
+      const pegAngle = currentAngle + i * (Math.PI / 6);
+      const px = cx + Math.cos(pegAngle) * (radius - 6);
+      const py = cy + Math.sin(pegAngle) * (radius - 6);
+      ctx.beginPath();
+      ctx.arc(px, py, 4.5, 0, 2 * Math.PI);
+      ctx.fillStyle = lightColors[(i + (lightBlink ? 1 : 0)) % lightColors.length];
+      ctx.fill();
+    }
+
     ctx.beginPath();
-    ctx.arc(px, py, 4.5, 0, 2 * Math.PI);
-    ctx.fillStyle = lightColors[(i + (lightBlink ? 1 : 0)) % lightColors.length];
+    ctx.arc(cx, cy, 34, 0, 2 * Math.PI);
+    ctx.fillStyle = "#991b1b";
     ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#ffd700";
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 13px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("XMAS", cx, cy + 5);
   }
+  drawWheel();
 
-  ctx.beginPath();
-  ctx.arc(cx, cy, 34, 0, 2 * Math.PI);
-  ctx.fillStyle = "#991b1b";
-  ctx.fill();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = "#ffd700";
-  ctx.stroke();
-
-  ctx.fillStyle = "#ffd700";
-  ctx.font = "bold 13px Arial";
-  ctx.textAlign = "center";
-  ctx.fillText("XMAS", cx, cy + 5);
-}
-drawWheel();
-
-setInterval(() => {
-  lightBlink = !lightBlink;
-  if (!isSpinning) drawWheel();
-}, 600);
-
+  setInterval(() => {
+    lightBlink = !lightBlink;
+    if (!isSpinning) drawWheel();
+  }, 600);
 function checkCooldown() {
-  const lastSpin = localStorage.getItem("zm_last_spin");
-  const btn = document.getElementById("spinBtn");
-  const box = document.getElementById("cooldownBox");
+    const lastSpin = localStorage.getItem("zm_last_spin");
+    const btn = document.getElementById("spinBtn");
+    const box = document.getElementById("cooldownBox");
 
-  if (!lastSpin) return false;
-  const remaining = 86400000 - (Date.now() - parseInt(lastSpin));
-  if (remaining <= 0) {
-    box.style.display = "none";
-    if (!isSpinning) btn.disabled = false;
-    return false;
-  }
-
-  btn.disabled = true;
-  box.style.display = "block";
-  const hrs = Math.floor(remaining / 3600000);
-  const mins = Math.floor((remaining % 3600000) / 60000);
-  const secs = Math.floor((remaining % 60000) / 1000);
-  box.innerText = `🎅 Next Christmas spin available in: ${hrs}h ${mins}m ${secs}s`;
-
-  const savedCode = localStorage.getItem("zm_last_code");
-  const savedPrize = localStorage.getItem("zm_last_prize");
-  if (savedCode && savedPrize) {
-    document.getElementById("prizeText").innerText = `🎁 Won: ${savedPrize}`;
-    document.getElementById("claimCmd").innerText = savedCode;
-    document.getElementById("result").style.display = "block";
-  }
-  return true;
-}
-checkCooldown();
-setInterval(checkCooldown, 1000);
-
-function pickWeightedPrize() {
-  const total = PRIZES.reduce((s, p) => s + p.weight, 0);
-  let r = Math.random() * total;
-  for (let i = 0; i < PRIZES.length; i++) {
-    if (r < PRIZES[i].weight) return i;
-    r -= PRIZES[i].weight;
-  }
-  return 0;
-}
-
-async function makeSignature(str) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").substring(0, 8).toUpperCase();
-}
-
-async function spinWheel() {
-  if (isSpinning || checkCooldown()) return;
-
-  const steamInput = document.getElementById("steamid").value.trim().toUpperCase();
-  if (!steamInput || steamInput.length < 5) {
-    alert("Please enter your exact SteamID from the game (type /spin in chat to see it)!");
-    return;
-  }
-
-  playButtonClickSound();
-  localStorage.setItem("zm_saved_steamid", steamInput);
-  isSpinning = true;
-  document.getElementById("spinBtn").disabled = true;
-
-  const winIdx = pickWeightedPrize();
-  const prize = PRIZES[winIdx];
-  const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
-  const raw = `${steamInput}|${prize.id}|${nonce}|${SECRET_SALT}`;
-  const sig = await makeSignature(raw);
-  const claimCode = `/claim ${prize.id}-${nonce}-${sig}`;
-
-  const targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
-  const totalRotation = (Math.PI * 12) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
-  const startAngle = currentAngle;
-  const duration = 4600;
-  const startTime = performance.now();
-  let lastPegIndex = -1;
-
-  function animate(now) {
-    const elapsed = now - startTime;
-    const t = Math.min(elapsed / duration, 1);
-    const ease = 1 - Math.pow(1 - t, 3.2);
-    currentAngle = startAngle + totalRotation * ease;
-    drawWheel();
-
-    const pegArc = Math.PI / 6;
-    const currentPeg = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / pegArc);
-    if (currentPeg !== lastPegIndex) {
-      lastPegIndex = currentPeg;
-      playWheelTickSound();
+    if (!lastSpin) return false;
+    const remaining = 86400000 - (Date.now() - parseInt(lastSpin));
+    if (remaining <= 0) {
+      box.style.display = "none";
+      if (!isSpinning) btn.disabled = false;
+      return false;
     }
 
-    if (t < 1) {
-      requestAnimationFrame(animate);
-    } else {
-      isSpinning = false;
-      localStorage.setItem("zm_last_spin", Date.now().toString());
-      localStorage.setItem("zm_last_code", claimCode);
-      localStorage.setItem("zm_last_prize", prize.label);
+    btn.disabled = true;
+    box.style.display = "block";
+    const hrs = Math.floor(remaining / 3600000);
+    const mins = Math.floor((remaining % 3600000) / 60000);
+    const secs = Math.floor((remaining % 60000) / 1000);
+    box.innerText = `🎅 Next Christmas spin available in: ${hrs}h ${mins}m ${secs}s`;
 
-      playWinJingle();
-
-      document.getElementById("prizeText").innerText = `🎄 You Won: ${prize.label}!`;
-      document.getElementById("claimCmd").innerText = claimCode;
+    const savedCode = localStorage.getItem("zm_last_code");
+    const savedPrize = localStorage.getItem("zm_last_prize");
+    if (savedCode && savedPrize) {
+      document.getElementById("prizeText").innerText = `🎁 Won: ${savedPrize}`;
+      document.getElementById("claimCmd").innerText = savedCode;
       document.getElementById("result").style.display = "block";
-      checkCooldown();
     }
+    return true;
   }
-  requestAnimationFrame(animate);
-}
+  checkCooldown();
+  setInterval(checkCooldown, 1000);
 
-function copyClaimCode() {
-  const codeText = document.getElementById("claimCmd").innerText;
-  navigator.clipboard.writeText(codeText).then(() => {
-    const btn = document.getElementById("copyBtn");
-    btn.innerText = "Copied!";
-    setTimeout(() => { btn.innerText = "Copy"; }, 2000);
-  });
-}
+  function pickWeightedPrize() {
+    const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < PRIZES.length; i++) {
+      if (r < PRIZES[i].weight) return i;
+      r -= PRIZES[i].weight;
+    }
+    return 0;
+  }
 
-const snowCanvas = document.getElementById("snow");
-const sctx = snowCanvas.getContext("2d");
-let flakes = [];
+  function sha256(ascii) {
+    function rightRotate(value, amount) {
+      return (value >>> amount) | (value << (32 - amount));
+    }
+    const maxWord = Math.pow(2, 32);
+    let result = "";
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const k = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    ascii += "\x80";
+    while ((ascii.length % 64) - 56) ascii += "\x00";
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i);
+      words[i >> 2] |= j << (((3 - i) % 4) * 8);
+    }
+    words[words.length] = (asciiBitLength / maxWord) | 0;
+    words[words.length] = asciiBitLength;
 
-function initSnow() {
-  snowCanvas.width = window.innerWidth;
-  snowCanvas.height = window.innerHeight;
-  flakes = Array.from({ length: 65 }, () => ({
-    x: Math.random() * snowCanvas.width,
-    y: Math.random() * snowCanvas.height,
-    r: 1.5 + Math.random() * 3,
-    vy: 0.6 + Math.random() * 1.4,
-    vx: (Math.random() - 0.5) * 0.6
-  }));
+    for (let j = 0; j < words.length; ) {
+      const w = words.slice(j, (j += 16));
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7] +
+          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+          ((e & hash[5]) ^ (~e & hash[6])) +
+          k[i] +
+          (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+result += (b < 16 ? 0 : "") + b.toString(16);
 }
-initSnow();
-window.addEventListener("resize", initSnow);
+}
+return result.substring(0, 8).toUpperCase();
+}
+  window.spinWheel = function () {
+    if (isSpinning || checkCooldown()) return;
 
-function animateSnow() {
-  sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-  sctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-  sctx.beginPath();
-  flakes.forEach(f => {
-    f.x += f.vx;
-    f.y += f.vy;
-    if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-    if (f.x > snowCanvas.width) f.x = 0;
-    if (f.x < 0) f.x = snowCanvas.width;
-    sctx.moveTo(f.x, f.y);
-    sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-  });
-  sctx.fill();
-  requestAnimationFrame(animateSnow);
-}
-animateSnow();
+    if (!rulesCheckbox.checked) {
+      alert("Please read the server rules and check the responsibility agreement box before spinning!");
+      return;
+    }
+
+    const steamInput = document.getElementById("steamid").value.trim().toUpperCase();
+    if (!steamInput || steamInput.length < 5) {
+      alert("Please enter your exact SteamID from the game (type /spin in chat to see it)!");
+      return;
+    }
+
+    playButtonClickSound();
+    localStorage.setItem("zm_saved_steamid", steamInput);
+    isSpinning = true;
+    document.getElementById("spinBtn").disabled = true;
+
+    const winIdx = pickWeightedPrize();
+    const prize = PRIZES[winIdx];
+    const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const raw = `${steamInput}|${prize.id}|${nonce}|${SECRET_SALT}`;
+    const sig = sha256(raw);
+    const claimCode = `/claim ${prize.id}-${nonce}-${sig}`;
+
+    const targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
+    const totalRotation = (Math.PI * 12) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+    const startAngle = currentAngle;
+    const duration = 4600;
+    const startTime = performance.now();
+    let lastPegIndex = -1;
+
+    function animate(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3.2);
+      currentAngle = startAngle + totalRotation * ease;
+      drawWheel();
+
+      const pegArc = Math.PI / 6;
+      const currentPeg = Math.floor(((currentAngle % (2 * Math.PI)) + 2 * Math.PI) / pegArc);
+      if (currentPeg !== lastPegIndex) {
+        lastPegIndex = currentPeg;
+        playWheelTickSound();
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        isSpinning = false;
+        localStorage.setItem("zm_last_spin", Date.now().toString());
+        localStorage.setItem("zm_last_code", claimCode);
+        localStorage.setItem("zm_last_prize", prize.label);
+
+        playWinJingle();
+
+        document.getElementById("prizeText").innerText = `🎄 You Won: ${prize.label}!`;
+        document.getElementById("claimCmd").innerText = claimCode;
+        document.getElementById("result").style.display = "block";
+        checkCooldown();
+      }
+    }
+    requestAnimationFrame(animate);
+  };
+
+  window.copyClaimCode = function () {
+    const codeText = document.getElementById("claimCmd").innerText;
+    navigator.clipboard.writeText(codeText).then(() => {
+      const btn = document.getElementById("copyBtn");
+      btn.innerText = "Copied!";
+      setTimeout(() => { btn.innerText = "Copy"; }, 2000);
+    });
+  };
+
+  const snowCanvas = document.getElementById("snow");
+  const sctx = snowCanvas.getContext("2d");
+  let flakes = [];
+
+  function initSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+    flakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: 1.5 + Math.random() * 3,
+      vy: 0.6 + Math.random() * 1.4,
+      vx: (Math.random() - 0.5) * 0.6
+    }));
+  }
+  initSnow();
+  window.addEventListener("resize", initSnow);
+
+  function animateSnow() {
+    sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    sctx.fillStyle = "rgba(255, 255, 255, 0.8)";
+    sctx.beginPath();
+    flakes.forEach(f => {
+      f.x += f.vx;
+      f.y += f.vy;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0;
+      if (f.x < 0) f.x = snowCanvas.width;
+      sctx.moveTo(f.x, f.y);
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    });
+    sctx.fill();
+    requestAnimationFrame(animateSnow);
+  }
+  animateSnow();
+});
 </script>
 </body>
 </html>
