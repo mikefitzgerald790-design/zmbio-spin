@@ -695,7 +695,7 @@
     color: #94a3b8;
   }
 
-  canvas#snow {
+    canvas#snow {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -703,11 +703,40 @@
     pointer-events: none;
     z-index: 1;
   }
+
+  /* 👇 PASTE THIS NEW CSS BLOCK HERE 👇 */
+  @keyframes jackpotShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-8px, -6px) rotate(-1deg); }
+    20% { transform: translate(8px, 6px) rotate(1deg); }
+    30% { transform: translate(-9px, 4px) rotate(-1.2deg); }
+    40% { transform: translate(9px, -5px) rotate(1.2deg); }
+    50% { transform: translate(-6px, 7px) rotate(-0.8deg); }
+    60% { transform: translate(7px, -6px) rotate(0.8deg); }
+    70% { transform: translate(-5px, -4px) rotate(-0.5deg); }
+    80% { transform: translate(5px, 5px) rotate(0.5deg); }
+    90% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+  }
+
+  body.screen-shake {
+    animation: jackpotShake 0.45s infinite;
+    overflow-x: hidden;
+  }
+
+  canvas#confetti {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+  }
 </style>
 </head>
 <body>
 
 <canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
 
 <!-- Top CSO Zombie Banner -->
 <div class="hero-banner">
@@ -1023,9 +1052,13 @@
           <span class="legend-left"><span class="dot" style="background:#db2777;"></span>Custom 7-Day Prefix</span>
           <span class="legend-odds">Ultra Rare</span>
         </div>
+                <div class="legend-item">
+          <span class="legend-left"><span class="dot" style="background:#ca8a04;"></span>Free VIP for 1 Week</span>
+          <span class="legend-odds">0.2% Mythic</span>
+        </div>
         <div class="legend-item full-span">
-          <span class="legend-left"><span class="dot" style="background:#eab308;"></span><strong>JACKPOT: Free VIP for 1 Week</strong></span>
-          <span class="legend-odds" style="color:#ffd700;">0.2% Mythic</span>
+          <span class="legend-left"><span class="dot" style="background:#06b6d4;"></span><strong>ULTRA JACKPOT: Custom Skin of Choice</strong></span>
+          <span class="legend-odds" style="color:#ffd700;">0.1% Legend</span>
         </div>
       </div>
     </div>
@@ -1046,25 +1079,31 @@
 
 <script>
 window.addEventListener("DOMContentLoaded", function () {
-  var CLICK_SOUND_URL = "";
-  var TICK_SOUND_URL  = "";
-  var WIN_SOUND_URL   = "";
+  // 👇 REPLACE THOSE 3 SOUND LINES WITH THESE 6 👇
+  var CLICK_SOUND_URL   = "";
+  var TICK_SOUND_URL    = "";
+  var WIN_SOUND_URL     = "";            
+  var RARE_SOUND_URL    = "winner.wav";    
+  var JACKPOT_SOUND_1   = "BOWBOWBOW.wav"; 
+  var JACKPOT_SOUND_2   = "yay.wav";       
 
-// MUST MATCH SECRET_SALT IN YOUR AMXX PLUGIN!
+  // MUST MATCH SECRET_SALT IN YOUR AMXX PLUGIN!
   var SECRET_SALT = "ZMBIO_75AP_SECRET_991";
 
   // 9 Expanded Prizes
-  var PRIZES = [
-    { id: 1, label: "+10 AP",        color: "#dc2626", weight: 70,  note: "Adds +10 Ammo Packs directly to your account." },
-    { id: 2, label: "+50 AP",        color: "#15803d", weight: 30,  note: "Adds +50 Ammo Packs directly to your account." },
-    { id: 3, label: "+100 AP",       color: "#b91c1c", weight: 10,  note: "Adds +100 Ammo Packs directly to your account." },
-    { id: 4, label: "Lurker Mode",   color: "#0284c7", weight: 10,  note: "Opens the Next-Round Lurker Menu (Select Player, Yourself, or Nobody)." },
-    { id: 5, label: "Nem/Surv Mode", color: "#7c3aed", weight: 5,   note: "Opens the Nemesis / Survivor Menu to pick the mode and target player." },
-    { id: 6, label: "Random /evo",   color: "#047857", weight: 4,   note: "Randomly upgrades one of your Human or Zombie /evo traits by +1 Rank!" },
-    { id: 7, label: "+250 AP",       color: "#d97706", weight: 2,   note: "Adds +250 Ammo Packs directly to your account." },
-    { id: 8, label: "Custom Prefix", color: "#db2777", weight: 0.5, note: "Opens the Custom Prefix Designer Menu to create your own 7-day chat tag!" },
-    { id: 9, label: "7-Day VIP",     color: "#ca8a04", weight: 0.2, note: "JACKPOT! Unlocks Free VIP privileges for 1 full week!" }
+    var PRIZES = [
+    { id: 1,  label: "+10 AP",        color: "#dc2626", weight: 70,  note: "Adds +10 Ammo Packs directly to your account." },
+    { id: 2,  label: "+50 AP",        color: "#15803d", weight: 30,  note: "Adds +50 Ammo Packs directly to your account." },
+    { id: 3,  label: "+100 AP",       color: "#b91c1c", weight: 10,  note: "Adds +100 Ammo Packs directly to your account." },
+    { id: 4,  label: "Lurker Mode",   color: "#0284c7", weight: 10,  note: "Opens the Next-Round Lurker Menu (Select Player, Yourself, or Nobody)." },
+    { id: 5,  label: "Nem/Surv Mode", color: "#7c3aed", weight: 5,   note: "Opens the Nemesis / Survivor Menu to pick the mode and target player." },
+    { id: 6,  label: "Random /evo",   color: "#047857", weight: 4,   note: "Randomly upgrades one of your Human or Zombie /evo traits by +1 Rank!" },
+    { id: 7,  label: "+250 AP",       color: "#d97706", weight: 2,   note: "Adds +250 Ammo Packs directly to your account." },
+    { id: 8,  label: "Custom Prefix", color: "#db2777", weight: 0.5, note: "Opens the Custom Prefix Designer Menu to create your own 7-day chat tag!" },
+    { id: 9,  label: "7-Day VIP",     color: "#ca8a04", weight: 0.2, note: "JACKPOT! Unlocks Free VIP privileges for 1 full week!" },
+    { id: 10, label: "Custom Skin",   color: "#0891b2", weight: 0.1, note: "ULTRA JACKPOT! Claim in-game to get a verified Telegram ticket for your custom skin (t.me/T75AP)!" }
   ];
+
 
   // Permanent Rules Agreement Checkbox Logic
   var rulesCheckbox = document.getElementById("rulesAgree");
@@ -1180,6 +1219,57 @@ window.addEventListener("DOMContentLoaded", function () {
         });
       } catch (e) {}
     });
+  }
+  function triggerJackpotCelebration() {
+    try { new Audio(JACKPOT_SOUND_1).play().catch(function () {}); } catch (e) {}
+    try { new Audio(JACKPOT_SOUND_2).play().catch(function () {}); } catch (e) {}
+
+    document.body.classList.add("screen-shake");
+
+    var cCanvas = document.getElementById("confetti");
+    var cctx = cCanvas.getContext("2d");
+    cCanvas.width = window.innerWidth;
+    cCanvas.height = window.innerHeight;
+
+    var colors = ["#ffd700", "#e11d48", "#22c55e", "#38bdf8", "#a855f7", "#ffffff"];
+    var pieces = Array.from({ length: 140 }, function () {
+      return {
+        x: Math.random() * cCanvas.width,
+        y: Math.random() * -cCanvas.height,
+        w: 7 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        vy: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    });
+
+    var active = true;
+    function renderConfetti() {
+      if (!active) return;
+      cctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      pieces.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate((p.rot * Math.PI) / 180);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      });
+      requestAnimationFrame(renderConfetti);
+    }
+    renderConfetti();
+
+    setTimeout(function () {
+      active = false;
+      document.body.classList.remove("screen-shake");
+      cctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    }, 1500);
   }
 
   function drawWheel() {
@@ -1407,7 +1497,13 @@ window.addEventListener("DOMContentLoaded", function () {
         localStorage.setItem("zm_last_prize", prize.label);
         localStorage.setItem("zm_last_note", prize.note);
 
-        playWinJingle();
+        if (prize.id === 9 || prize.id === 10) {
+          triggerJackpotCelebration();
+        } else if (prize.id >= 3 && prize.id <= 8) {
+          playCustomOrSynth(RARE_SOUND_URL, playWinJingle);
+        } else {
+          playWinJingle();
+        }
 
         document.getElementById("prizeText").innerText = "🎄 You Won: " + prize.label + "!";
         document.getElementById("prizeNote").innerText = prize.note;
