@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZM Biohazard — Daily Reward Wheel</title>
+<style>
+  body { background: #0b0f19; color: #fff; font-family: Arial, sans-serif; text-align: center; padding: 20px; margin: 0; }
+  h1 { color: #00e5ff; margin-bottom: 5px; }
+  p.sub { color: #94a3b8; margin-top: 0; }
+  .box { max-width: 440px; margin: 20px auto; background: #131b2e; padding: 20px; border-radius: 12px; border: 1px solid #1e293b; }
+  input { width: 85%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; margin-bottom: 12px; text-align: center; }
+  canvas { display: block; margin: 15px auto; max-width: 100%; }
+  button { background: #00c853; color: #000; font-weight: bold; border: none; padding: 12px 28px; font-size: 16px; border-radius: 8px; cursor: pointer; }
+  button:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
+  #result { margin-top: 18px; padding: 14px; background: #0f172a; border-radius: 8px; display: none; border: 1px solid #00e5ff; }
+  .code { font-size: 20px; font-weight: bold; color: #ffd600; letter-spacing: 1px; user-select: all; margin: 8px 0; }
+  .tg { margin-top: 18px; font-size: 13px; color: #94a3b8; }
+  .tg a { color: #38bdf8; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<h1>ZM Biohazard Daily Spin</h1>
+<p class="sub">Spin once every 24 hours for Ammo Packs, Flares &amp; VIP!</p>
+
+<div class="box">
+  <input type="text" id="steamid" placeholder="Enter your SteamID (e.g. STEAM_0:1:12345)" />
+  <div style="position:relative;">
+    <div style="font-size:24px; color:#ffd600; margin-bottom:-10px;">▼</div>
+    <canvas id="wheel" width="320" height="320"></canvas>
+  </div>
+  <button id="spinBtn" onclick="spinWheel()">SPIN THE WHEEL</button>
+
+  <div id="result">
+    <div id="prizeText" style="font-size:17px; font-weight:bold; color:#00e676;"></div>
+    <div style="font-size:13px; color:#cbd5e1; margin-top:6px;">Type this command in game chat:</div>
+    <div class="code" id="claimCmd"></div>
+  </div>
+
+  <div class="tg">Want full VIP 24/7? Contact <a href="https://t.me" target="_blank">t.me/T75AP</a></div>
+</div>
+
+<script>
+// MUST MATCH THE SECRET KEY IN YOUR AMXX PLUGIN!
+const SECRET_SALT = "ZMBIO_75AP_SECRET_991";
+
+const PRIZES = [
+  { id: 1, label: "+25 AP",        color: "#1e3a8a", weight: 35 },
+  { id: 2, label: "+50 AP",        color: "#0f766e", weight: 25 },
+  { id: 3, label: "Free Flare",    color: "#b45309", weight: 18 },
+  { id: 4, label: "+100 AP",       color: "#6d28d9", weight: 12 },
+  { id: 5, label: "+1 Evo Rank",   color: "#be123c", weight: 7  },
+  { id: 6, label: "JACKPOT 250AP", color: "#ca8a04", weight: 3  }
+];
+
+const canvas = document.getElementById("wheel");
+const ctx = canvas.getContext("2d");
+const arc = (2 * Math.PI) / PRIZES.length;
+let currentAngle = 0;
+
+function drawWheel() {
+  for (let i = 0; i < PRIZES.length; i++) {
+    const angle = currentAngle + i * arc;
+    ctx.beginPath();
+    ctx.fillStyle = PRIZES[i].color;
+    ctx.moveTo(160, 160);
+    ctx.arc(160, 160, 150, angle, angle + arc);
+    ctx.fill();
+    ctx.strokeStyle = "#0b0f19";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(160, 160);
+    ctx.rotate(angle + arc / 2);
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "right";
+    ctx.fillText(PRIZES[i].label, 135, 5);
+    ctx.restore();
+  }
+}
+drawWheel();
+
+function pickWeightedPrize() {
+  const total = PRIZES.reduce((s, p) => s + p.weight, 0);
+  let r = Math.random() * total;
+  for (let i = 0; i < PRIZES.length; i++) {
+    if (r < PRIZES[i].weight) return i;
+    r -= PRIZES[i].weight;
+  }
+  return 0;
+}
+
+async function makeSignature(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").substring(0, 8).toUpperCase();
+}
+
+async function spinWheel() {
+  const steamInput = document.getElementById("steamid").value.trim().toUpperCase();
+  if (!steamInput || steamInput.length < 5) {
+    alert("Please enter your exact SteamID from the game!");
+    return;
+  }
+
+  const lastSpin = localStorage.getItem("zm_last_spin");
+  if (lastSpin && (Date.now() - parseInt(lastSpin)) < 86400000) {
+    alert("You already spun today! Come back in 24 hours.");
+    return;
+  }
+
+  const btn = document.getElementById("spinBtn");
+  btn.disabled = true;
+
+  const winIdx = pickWeightedPrize();
+  const prize = PRIZES[winIdx];
+  const nonce = Math.random().toString(36).substring(2, 6).toUpperCase();
+  const raw = `${steamInput}|${prize.id}|${nonce}|${SECRET_SALT}`;
+  const sig = await makeSignature(raw);
+  const claimCode = `${prize.id}-${nonce}-${sig}`;
+
+  // Spin animation landing on winIdx
+  const targetSliceAngle = (3 * Math.PI / 2) - (winIdx * arc + arc / 2);
+  const totalRotation = (Math.PI * 10) + ((targetSliceAngle - currentAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const startAngle = currentAngle;
+  const duration = 4000;
+  const startTime = performance.now();
+
+  function animate(now) {
+    const elapsed = now - startTime;
+    const t = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    currentAngle = startAngle + totalRotation * ease;
+    ctx.clearRect(0, 0, 320, 320);
+    drawWheel();
+
+    if (t < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      localStorage.setItem("zm_last_spin", Date.now().toString());
+      document.getElementById("prizeText").innerText = `You won: ${prize.label}!`;
+      document.getElementById("claimCmd").innerText = `/claim ${claimCode}`;
+      document.getElementById("result").style.display = "block";
+    }
+  }
+  requestAnimationFrame(animate);
+}
+</script>
+</body>
+</html>
