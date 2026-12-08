@@ -99,6 +99,148 @@
     white-space: nowrap;
     filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.65));
   }
+    /* Live Server Connect & GameTracker Preview Bar */
+  .server-bar {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1220px;
+    padding: 0 16px;
+    margin-bottom: 24px;
+  }
+
+  .server-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 18px;
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+  }
+
+  .server-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .server-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4ade80;
+  }
+
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: pulseLive 1.5s infinite;
+  }
+
+  @keyframes pulseLive {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.55; }
+  }
+
+  .server-name {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .ip-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .ip-pill {
+    background: #050811;
+    border: 1px dashed var(--xmas-gold);
+    color: var(--xmas-gold);
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    user-select: all;
+  }
+
+  .btn-copy-ip {
+    background: rgba(255, 215, 0, 0.16);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    color: var(--xmas-gold);
+    font-weight: 800;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-copy-ip:hover {
+    background: rgba(255, 215, 0, 0.28);
+  }
+
+  .btn-steam-join {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    border: 1px solid rgba(74, 222, 128, 0.65);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.35);
+    transition: transform 0.15s;
+  }
+
+  .btn-steam-join:hover {
+    transform: translateY(-1px);
+  }
+
+  .gt-strip-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: #050811;
+    max-width: 100%;
+  }
+
+  .gt-strip-wrap img,
+  .gt-vertical-card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .gt-vertical-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
 
   /* Two-Column Main Layout */
   .main-grid {
@@ -749,6 +891,28 @@
   <div class="divider-icons">🎄 ❄️ 🎁 ❄️ 🎄</div>
   <div class="divider-line"></div>
 </div>
+<!-- Live Server Connect & GameTracker Strip -->
+<div class="server-bar">
+  <div class="server-card">
+    <div class="server-left">
+      <div class="server-status-badge">
+        <span class="pulse-dot"></span> Server Online • CS 1.6 ZP 4.3
+      </div>
+      <h2 class="server-name">[ZM] Zombie Mode // Biohazard</h2>
+      <div class="ip-controls">
+        <span class="ip-pill" id="serverIpText">142.132.203.47:19774</span>
+        <button class="btn-copy-ip" id="copyIpBtn" onclick="copyServerIp()">Copy IP</button>
+        <a class="btn-steam-join" href="steam://connect/142.132.203.47:19774">▶ Join via Steam</a>
+      </div>
+    </div>
+
+    <div class="gt-strip-wrap">
+      <a href="https://cache.gametracker.com/server_info/142.132.203.47:19774/b_350_20_323957_202743_f19a15_111111.png" target="_blank" rel="noopener">
+        <img src="https://cache.gametracker.com/server_info/142.132.203.47:19774/b_350_20_323957_202743_f19a15_111111.png" border="0" width="350" height="20" alt="ZMBio Live Status" />
+      </a>
+    </div>
+  </div>
+</div>
 
 <!-- Main Two-Column Content -->
 <div class="main-grid">
@@ -756,7 +920,7 @@
   <!-- LEFT SIDE: Complete Server Guide & Rules -->
   <div class="card info-card">
 
-    <!-- Welcome Section -->
+        <!-- Welcome Section -->
     <div class="welcome-banner">
       <h2 class="welcome-title">Welcome to the Official ZMBio WebPage</h2>
       <p class="info-text">
@@ -795,7 +959,7 @@
       </p>
     </div>
 
-           <!-- Custom Special Gamemode -->
+        <!-- Custom Special Gamemode -->
     <div class="info-section">
       <h2 class="section-title">👁️ Custom Special Gamemode</h2>
       <p class="info-text">
@@ -1072,7 +1236,14 @@
       <a class="tg-btn" href="https://t.me/T75AP" target="_blank">✈️ Message Owner on Telegram (t.me/T75AP)</a>
       <div class="paypal-soon">💳 Direct PayPal checkout ($2.99/mo) coming soon.</div>
     </div>
-
+         <!-- GameTracker Vertical Server Preview -->
+        <!-- GameTracker Vertical Server Preview -->
+    <div class="card gt-vertical-card">
+      <h3 class="vip-title">📊 Live Server Stats &amp; Top Players</h3>
+      <a href="https://www.gametracker.com/server_info/142.132.203.47:19774/" target="_blank" rel="noopener">
+        <img src="https://cache.gametracker.com/server_info/142.132.203.47:19774/b_160_400_0_ffff00_ffffff_000000_0000ff_1_1_1.png" border="0" width="160" height="436" alt="ZMBio GameTracker Stats" />
+      </a>
+    </div>
   </div>
 
 </div>
@@ -1192,7 +1363,6 @@ window.addEventListener("DOMContentLoaded", function () {
       } catch (e) {}
     });
   }
-
   function playWinJingle() {
     playCustomOrSynth(WIN_SOUND_URL, function () {
       try {
@@ -1268,7 +1438,7 @@ function triggerJackpotCelebration() {
       active = false;
       document.body.classList.remove("screen-shake");
       cctx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-    }, 1500);
+    }, 3800);
   }
 
   function drawWheel() {
@@ -1300,11 +1470,11 @@ function triggerJackpotCelebration() {
       ctx.translate(cx, cy);
       ctx.rotate(angle + arc / 2);
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
+      ctx.font = "bold 14.5px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "right";
       ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 5;
-      ctx.fillText(PRIZES[i].label, radius - 22, 6);
+      ctx.fillText(PRIZES[i].label, radius - 18, 6);
       ctx.restore();
     }
  // 18 Blinking Holiday Peg Lights (2 per slice)
@@ -1341,12 +1511,25 @@ function triggerJackpotCelebration() {
     if (!isSpinning) drawWheel();
   }, 600);
 
+    function getActiveSteamKey() {
+    var val = document.getElementById("steamid").value.trim().toUpperCase();
+    return val ? "_" + val : "";
+  }
+
   function checkCooldown() {
-    var lastSpin = localStorage.getItem("zm_last_spin");
+    var keySuffix = getActiveSteamKey();
+    var lastSpin = localStorage.getItem("zm_last_spin" + keySuffix);
     var btn = document.getElementById("spinBtn");
     var box = document.getElementById("cooldownBox");
+    var resultBox = document.getElementById("result");
 
-    if (!lastSpin) return false;
+    if (!lastSpin) {
+      box.style.display = "none";
+      resultBox.style.display = "none";
+      if (!isSpinning) btn.disabled = false;
+      return false;
+    }
+
     var remaining = 86400000 - (Date.now() - parseInt(lastSpin, 10));
     if (remaining <= 0) {
       box.style.display = "none";
@@ -1361,19 +1544,22 @@ function triggerJackpotCelebration() {
     var secs = Math.floor((remaining % 60000) / 1000);
     box.innerText = "🎅 Next Christmas spin available in: " + hrs + "h " + mins + "m " + secs + "s";
 
-    var savedCode = localStorage.getItem("zm_last_code");
-    var savedPrize = localStorage.getItem("zm_last_prize");
-    var savedNote = localStorage.getItem("zm_last_note");
+    var savedCode = localStorage.getItem("zm_last_code" + keySuffix);
+    var savedPrize = localStorage.getItem("zm_last_prize" + keySuffix);
+    var savedNote = localStorage.getItem("zm_last_note" + keySuffix);
     if (savedCode && savedPrize) {
       document.getElementById("prizeText").innerText = "🎁 Won: " + savedPrize;
       document.getElementById("prizeNote").innerText = savedNote || "";
       document.getElementById("claimCmd").innerText = savedCode;
-      document.getElementById("result").style.display = "block";
+      resultBox.style.display = "block";
     }
     return true;
   }
+
   checkCooldown();
   setInterval(checkCooldown, 1000);
+  document.getElementById("steamid").addEventListener("input", checkCooldown);
+
 
     window.spinWheel = async function () {
     if (isSpinning || checkCooldown()) return;
@@ -1421,12 +1607,12 @@ function triggerJackpotCelebration() {
 
     btn.innerText = "🎁 Spin The Wheel 🎁";
 
-    if (data.cooldown) {
+        if (data.cooldown) {
       isSpinning = false;
-      localStorage.setItem("zm_last_spin", (data.expiresAt - 86400000).toString());
-      localStorage.setItem("zm_last_code", data.claimCode);
-      localStorage.setItem("zm_last_prize", data.label);
-      localStorage.setItem("zm_last_note", data.note);
+      localStorage.setItem("zm_last_spin_" + steamInput, (data.expiresAt - 86400000).toString());
+      localStorage.setItem("zm_last_code_" + steamInput, data.claimCode);
+      localStorage.setItem("zm_last_prize_" + steamInput, data.label);
+      localStorage.setItem("zm_last_note_" + steamInput, data.note);
       checkCooldown();
       return;
     }
@@ -1459,11 +1645,12 @@ function triggerJackpotCelebration() {
       if (t < 1) {
         requestAnimationFrame(animate);
       } else {
-        isSpinning = false;
-        localStorage.setItem("zm_last_spin", Date.now().toString());
-        localStorage.setItem("zm_last_code", claimCode);
-        localStorage.setItem("zm_last_prize", prize.label);
-        localStorage.setItem("zm_last_note", prize.note);
+         isSpinning = false;
+        localStorage.setItem("zm_last_spin_" + steamInput, Date.now().toString());
+        localStorage.setItem("zm_last_code_" + steamInput, claimCode);
+        localStorage.setItem("zm_last_prize_" + steamInput, prize.label);
+        localStorage.setItem("zm_last_note_" + steamInput, prize.note);
+
 
         if (prize.id === 9 || prize.id === 10) {
           triggerJackpotCelebration();
@@ -1472,6 +1659,7 @@ function triggerJackpotCelebration() {
         } else {
           playWinJingle();
         }
+
         document.getElementById("prizeText").innerText = "🎄 You Won: " + prize.label + "!";
         document.getElementById("prizeNote").innerText = prize.note;
         document.getElementById("claimCmd").innerText = claimCode;
@@ -1488,6 +1676,14 @@ function triggerJackpotCelebration() {
       var btn = document.getElementById("copyBtn");
       btn.innerText = "Copied!";
       setTimeout(function () { btn.innerText = "Copy"; }, 2000);
+    });
+  };
+    window.copyServerIp = function () {
+    var ipText = document.getElementById("serverIpText").innerText;
+    navigator.clipboard.writeText("connect " + ipText).then(function () {
+      var btn = document.getElementById("copyIpBtn");
+      btn.innerText = "Copied!";
+      setTimeout(function () { btn.innerText = "Copy IP"; }, 2000);
     });
   };
 var snowCanvas = document.getElementById("snow");
