@@ -1174,7 +1174,7 @@
         <canvas id="wheel" width="480" height="480"></canvas>
       </div>
 
-      <!-- Mandatory Rules Agreement Checkbox (Locks once checked & saves) -->
+            <!-- Mandatory Rules Agreement Checkbox (Locks once checked & saves) -->
       <label class="agreement-box" id="agreementBox" for="rulesAgree">
         <input type="checkbox" id="rulesAgree" />
         <span class="agreement-text">
@@ -1318,8 +1318,14 @@ window.addEventListener("DOMContentLoaded", function () {
   var isSpinning = false;
   var lightBlink = false;
 
+    var urlParams = new URLSearchParams(window.location.search);
+  var urlSteam = urlParams.get("steamid");
   var savedSteam = localStorage.getItem("zm_saved_steamid");
-  if (savedSteam) document.getElementById("steamid").value = savedSteam;
+  if (urlSteam && urlSteam.length >= 5) {
+    document.getElementById("steamid").value = urlSteam.trim().toUpperCase();
+  } else if (savedSteam) {
+    document.getElementById("steamid").value = savedSteam;
+  }
 
   var audioCtx = null;
   function ensureAudioCtx() {
